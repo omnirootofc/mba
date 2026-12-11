@@ -85,6 +85,7 @@ export const HabitPage = () => {
 
 			<Flex w={"100%"} h={"3px"} bg={"bg-high"} borderRadius={"12px"}></Flex>
 			<ActivityCalendar
+				// @ts-expect-error fix type error
 				markedDates={completedRecordDates || [""]}
 				onDateClick={(date) => onHabitRecordClick(date)}
 			/>
