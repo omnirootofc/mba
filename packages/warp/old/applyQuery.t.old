@@ -1,0 +1,292 @@
+/**
+ * Запрос — это объект: ключи совпадают с полями записи, значения — наборы операторов.
+ * Операторы одного поля объединяются через «И», условия разных полей — тоже через «И».
+ * Для «ИЛИ» и отрицания есть блоки $or и $not. Пустой запрос возвращает копию массива.
+ *
+ * Операторы:
+ *   equal              — строгое равенство; null совпадает и с null, и с отсутствующим полем
+ *   notEqual           — строгое неравенство; notEqual: null означает «поле заполнено»
+ *   in                 — значение входит в список
+ *   notIn              — значение не входит в список
+ *   greaterThan        — строго больше
+ *   greaterThanOrEqual — больше или равно
+ *   lessThan           — строго меньше
+ *   lessThanOrEqual    — меньше или равно
+ *   between            — попадание в диапазон включительно: [минимум, максимум]
+ *   contains           — подстрока входит в строку (с учётом регистра); только для string
+ *   startsWith         — строка начинается с подстроки; только для string
+ *   endsWith           — строка заканчивается подстрокой; только для string
+ *   hasAny             — поле-массив содержит хотя бы один из перечисленных элементов
+ *   hasAll             — поле-массив содержит все перечисленные элементы
+ *
+ * Проверка типов:
+ *   - значения операторов сверяются с типом поля: для age: number запрос
+ *     { age: { equal: "12" } } не скомпилируется;
+ *   - набор операторов зависит от типа поля: contains — только у строк,
+ *     сравнения порядка — только у string | number | bigint | Date,
+ *     hasAny/hasAll — только у полей-массивов, у boolean — только равенство и списки;
+ *   - опциональное поле (email?: string) дополнительно принимает null и undefined,
+ *     обязательное поле — нет;
+ *   - условие со значением undefined (например { name: undefined }) игнорируется —
+ *     удобно при сборке запроса по частям.
+ */
+
+/* ================================== Типы ================================== */
+
+/**
+ * Допустимое значение оператора с учётом опциональности поля.
+ * Если тип поля уже содержит undefined (поле опциональное),
+ * операторы дополнительно разрешают null.
+ */
+type FilterValue<Value> = undefined extends Value ? Value | null : Value;
+
+/** Равенство и списки — доступны полям любого типа. */
+type EqualityFilter<Value> = {
+	/** Строгое равенство; null совпадает и с null, и с undefined (отсутствующим полем). */
+	equal?: FilterValue<Value>;
+	/** Строгое неравенство; notEqual: null означает «поле заполнено». */
+	notEqual?: FilterValue<Value>;
+	/** Значение входит в список. */
+	in?: readonly FilterValue<Value>[];
+	/** Значение не входит в список. */
+	notIn?: readonly FilterValue<Value>[];
+};
+
+/** Сравнения порядка — только для полей типа string | number | bigint | Date. */
+type OrderFilter<Value> = {
+	greaterThan?: FilterValue<Value>;
+	greaterThanOrEqual?: FilterValue<Value>;
+	lessThan?: FilterValue<Value>;
+	lessThanOrEqual?: FilterValue<Value>;
+	/** Диапазон включительно: [минимум, максимум]. */
+	between?: readonly [FilterValue<Value>, FilterValue<Value>];
+};
+
+/** Поиск по подстроке — только для полей типа string. */
+type SubstringFilter = {
+	/** Подстрока входит в значение поля (с учётом регистра). */
+	contains?: string;
+	/** Значение поля начинается с подстроки. */
+	startsWith?: string;
+	/** Значение поля заканчивается подстрокой. */
+	endsWith?: string;
+};
+
+/** Проверка элементов — только для полей-массивов. */
+type ElementFilter<Element> = {
+	/** Массив содержит хотя бы один из перечисленных элементов. */
+	hasAny?: readonly Element[];
+	/** Массив содержит все перечисленные элементы. */
+	hasAll?: readonly Element[];
+};
+
+/**
+ * Набор операторов для одного поля. Состав зависит от типа значения:
+ * у строк дополнительно есть поиск по подстроке, у чисел и дат — сравнения
+ * порядка, у массивов — проверки элементов, у остальных — равенство и списки.
+ */
+export type FieldFilter<Value> = [NonNullable<Value>] extends [
+	readonly unknown[],
+]
+	? EqualityFilter<Value> & ElementFilter<NonNullable<Value>[number]>
+	: [NonNullable<Value>] extends [string]
+		? EqualityFilter<Value> & OrderFilter<Value> & SubstringFilter
+		: [NonNullable<Value>] extends [number | bigint | Date]
+			? EqualityFilter<Value> & OrderFilter<Value>
+			: EqualityFilter<Value>;
+
+/**
+ * Запрос к записям типа Row.
+ *
+ * @example
+ * const adults = applyQuery(users, {
+ *   sex: { equal: "male" },
+ *   $or: [{ age: { lessThan: 18 } }, { age: { greaterThan: 60 } }],
+ * });
+ */
+export type Query<Row> = {
+	[Key in keyof Row]?: FieldFilter<Row[Key]> | undefined;
+} & {
+	/** Все перечисленные запросы должны выполниться. */
+	$and?: readonly Query<Row>[] | undefined;
+	/** Должен выполниться хотя бы один из перечисленных запросов. */
+	$or?: readonly Query<Row>[] | undefined;
+	/** Инверсия вложенного запроса. */
+	$not?: Query<Row> | undefined;
+};
+
+/* =============================== Исполнение =============================== */
+
+/**
+ * Равенство значений. null и undefined считаются одним и тем же «пустым»
+ * значением, даты сравниваются по времени, массивы — поэлементно.
+ */
+function equals(actual: unknown, expected: unknown): boolean {
+	if (expected === null || expected === undefined) {
+		return actual === null || actual === undefined;
+	}
+	if (actual instanceof Date && expected instanceof Date) {
+		return actual.getTime() === expected.getTime();
+	}
+	if (Array.isArray(expected)) {
+		return (
+			Array.isArray(actual) &&
+			actual.length === expected.length &&
+			expected.every((item, index) => equals(actual[index], item))
+		);
+	}
+	return actual === expected;
+}
+
+/** Список значений оператора; при передаче не массива — понятная ошибка. */
+function asList(expected: unknown, operator: string): readonly unknown[] {
+	if (!Array.isArray(expected)) {
+		throw new Error(
+			`Оператор "${operator}" ожидает массив значений: { ${operator}: [...] }.`,
+		);
+	}
+	return expected;
+}
+
+/**
+ * Сравнение порядка: -1, 0 или 1; null — если значения пустые или относятся
+ * к разным семействам (число со строкой и т.п. намеренно не сравниваются).
+ */
+function compare(actual: unknown, expected: unknown): -1 | 0 | 1 | null {
+	if (
+		actual === null ||
+		actual === undefined ||
+		expected === null ||
+		expected === undefined
+	) {
+		return null;
+	}
+	if (typeof actual === "string" && typeof expected === "string") {
+		return actual < expected ? -1 : actual > expected ? 1 : 0;
+	}
+	if (typeof actual === "number" && typeof expected === "number") {
+		if (Number.isNaN(actual) || Number.isNaN(expected)) return null;
+		return actual < expected ? -1 : actual > expected ? 1 : 0;
+	}
+	if (typeof actual === "bigint" && typeof expected === "bigint") {
+		return actual < expected ? -1 : actual > expected ? 1 : 0;
+	}
+	if (actual instanceof Date && expected instanceof Date) {
+		const left = actual.getTime();
+		const right = expected.getTime();
+		return left < right ? -1 : left > right ? 1 : 0;
+	}
+	return null;
+}
+
+/** Выполнен ли один оператор поля. */
+function matchOperator(
+	value: unknown,
+	operator: string,
+	expected: unknown,
+): boolean {
+	switch (operator) {
+		case "equal":
+			return equals(value, expected);
+
+		case "notEqual":
+			return !equals(value, expected);
+
+		case "in":
+			return asList(expected, operator).some((item) => equals(value, item));
+
+		case "notIn":
+			return !asList(expected, operator).some((item) => equals(value, item));
+
+		case "greaterThan":
+		case "greaterThanOrEqual":
+		case "lessThan":
+		case "lessThanOrEqual": {
+			const difference = compare(value, expected);
+			if (difference === null) return false;
+			if (operator === "greaterThan") return difference > 0;
+			if (operator === "greaterThanOrEqual") return difference >= 0;
+			if (operator === "lessThan") return difference < 0;
+			return difference <= 0;
+		}
+
+		case "between": {
+			const [min, max] = asList(expected, operator);
+			const from = compare(value, min);
+			const to = compare(value, max);
+			return from !== null && to !== null && from >= 0 && to <= 0;
+		}
+
+		case "contains":
+			return typeof value === "string" && value.includes(expected as string);
+
+		case "startsWith":
+			return typeof value === "string" && value.startsWith(expected as string);
+
+		case "endsWith":
+			return typeof value === "string" && value.endsWith(expected as string);
+
+		case "hasAny":
+			return (
+				Array.isArray(value) &&
+				asList(expected, operator).some((item) =>
+					value.some((element) => equals(element, item)),
+				)
+			);
+
+		case "hasAll":
+			return (
+				Array.isArray(value) &&
+				asList(expected, operator).every((item) =>
+					value.some((element) => equals(element, item)),
+				)
+			);
+
+		default:
+			throw new Error(`Неизвестный оператор "${operator}".`);
+	}
+}
+
+/** Выполнены ли все операторы фильтра одного поля. */
+function matchField(value: unknown, filter: Record<string, unknown>): boolean {
+	for (const operator of Object.keys(filter)) {
+		if (!matchOperator(value, operator, filter[operator])) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/** Выполнен ли весь запрос для одной записи. */
+function matchRow<Row>(row: Row, query: Query<Row>): boolean {
+	for (const [key, condition] of Object.entries(query)) {
+		if (key === "$and" || key === "$or") {
+			if (condition === null || condition === undefined) continue;
+			const conditions = asList(condition, key) as readonly Query<Row>[];
+			const matched =
+				key === "$and"
+					? conditions.every((subQuery) => matchRow(row, subQuery))
+					: conditions.some((subQuery) => matchRow(row, subQuery));
+			if (!matched) return false;
+		} else if (key === "$not") {
+			if (condition === null || condition === undefined) continue;
+			if (matchRow(row, condition as Query<Row>)) return false;
+		} else {
+			// Условие со значением undefined считается отсутствующим и пропускается.
+			if (condition === null || condition === undefined) continue;
+			if (
+				!matchField(row[key as keyof Row], condition as Record<string, unknown>)
+			)
+				return false;
+		}
+	}
+	return true;
+}
+
+export function applyQuery<Row>(
+	rows: readonly Row[],
+	query: Query<Row> = {},
+): Row[] {
+	return rows.filter((row) => matchRow(row, query));
+}
+// ====

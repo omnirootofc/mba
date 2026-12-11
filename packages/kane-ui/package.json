@@ -1,0 +1,43 @@
+{
+  "name": "@kane-ui/react",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./index.ts",
+  "module": "./index.ts",
+  "types": "./index.ts",
+  "scripts": {
+    "typegen": "chakra typegen ./src/theme.ts"
+  },
+  "dependencies": {
+    "@kane-ui/utils": "workspace:*",
+    "@base-ui/react": "catalog:",
+    "@chakra-ui/cli": "catalog:",
+    "@tabler/icons-react": "catalog:",
+    "@tanstack/react-router": "catalog:",
+    "@chakra-ui/react": "catalog:",
+    "@emotion/css": "catalog:",
+    "@radix-ui/react-slot": "^1.2.4",
+    "clsx": "catalog:",
+    "next-themes": "catalog:",
+    "react": "catalog:",
+    "motion": "catalog:",
+    "dayjs": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-svgr": "^5.2.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.ts",
+      "import": "./index.ts",
+      "default": "./index.ts"
+    }
+  }
+}

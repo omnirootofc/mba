@@ -1,0 +1,37 @@
+{
+  "name": "mba-monorepo",
+  "private": true,
+  "scripts": {
+    "kaizen": "bun run --filter kaizen"
+  },
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*"
+    ],
+    "catalog": {
+      "@base-ui/react": "^1.9.0",
+      "@chakra-ui/cli": "^3.38.0",
+      "@chakra-ui/react": "^3.38.0",
+      "@emotion/css": "^11.13.5",
+      "@tabler/icons-react": "^3.50.0",
+      "@tanstack/react-form": "^1.33.6",
+      "@tanstack/react-query": "^5.108.4",
+      "@tanstack/react-query-devtools": "^5.108.4",
+      "@tanstack/react-router": "^1.170.46",
+      "@types/react": "^19.3.3",
+      "@types/react-dom": "^19.3.0",
+      "clsx": "^2.1.1",
+      "dayjs": "^1.11.23",
+      "dexie": "^4.4.7",
+      "motion": "^14.6.0",
+      "next-themes": "^0.4.6",
+      "react": "^19.3.1",
+      "react-dom": "^19.3.1",
+      "typescript": "~7.0.2",
+      "vite": "^8.4.0",
+      "zod": "^4.6.7",
+      "zustand": "^5.1.0"
+    }
+  }
+}

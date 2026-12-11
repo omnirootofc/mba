@@ -1,0 +1,27 @@
+/* #container {
+	width: 100dvw;
+	height: 100dvh;
+} */
+
+@media screen and (min-width: 500px) {
+	#container {
+		width: 500px;
+	}
+
+	#root {
+		display: flex;
+		justify-content: center;
+		background-color: var(--uikit-colors-bg-low);
+	}
+}
+
+main {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+
+	padding: 8px;
+	margin-block: 57px;
+	padding-bottom: 120px;
+	/* background-color: var(--uikit-colors-accent); */
+}

@@ -1,0 +1,252 @@
+/**
+ * warp — слой типов (шаг 1).
+ *
+ * Один объектный литерал = один роут. Без функций-обёрток, без цепочек:
+ *
+ *   const usersRouter = createRouter({
+ *     list: {
+ *       method: "get",
+ *       path: "/users",
+ *       query: q<User>(),
+ *       validate: (some) => some,
+ *       handle: ({ query }) => applyQuery(db.users, query), // query: Query<User>
+ *     },
+ *   });
+ *
+ *   export const app = warp({
+ *     middlewares: [],
+ *     routes: { users: usersRouter },
+ *   });
+ *   export type App = typeof app;
+ *
+ * Как это работает (проверенная техника):
+ *   TS не умеет выводить тип параметра handle из СОСЕДНИХ полей того же
+ *   литерала напрямую. Обход: createRouter принимает
+ *   `{ [K in keyof R]: Typed<R[K]> }`, где
+ *   `Typed<Def> = Def & { handle: (ctx: HandleCtx<Omit<Def, "handle" | "validate">>) => unknown }`.
+ *   Reverse-mapped inference фиксирует Def из литерала, а пересечение
+ *   добавляет handle контекстную сигнатуру, вычисленную из соседних полей.
+ *
+ *   Два жёстких ограничения reverse inference (найдены экспериментально):
+ *   1. Def должен инстанцироваться в шаблоне ОДИН раз — двойное
+ *      (`MakeTyped<R[K], HandleCtx<R[K]>>`) роняет вывод в unknown.
+ *   2. Внутри HandleCtx работают только одинарные индексы (`Def["query"]`)
+ *      и keyof-условия. Разворот типов поэтому перенесён в САМИ значения:
+ *      `q<User>()` возвращает маркер, структурно равный Query<User>, а
+ *      `b(schema)` — схему, структурно равную распарсенному типу.
+ */
+
+import type { Query } from "./applyQuery.ts";
+
+// =============================================================================
+// Маркеры (структурно равны целевым типам — ключ ко всей технике)
+// =============================================================================
+
+declare const __queryBrand: unique symbol;
+declare const __bodyBrand: unique symbol;
+
+/**
+ * Маркер запроса. Структурно ЭТО Query<T>: везде, где ожидается Query<T>,
+ * маркер принимается напрямую, а юзерский объект { age: { greaterThan: 18 } }
+ * остаётся обычным присваиванием.
+ */
+export type QueryMarker<T> = Query<T> & { readonly [__queryBrand]?: T };
+
+/**
+ * Маркер тела: распарсенный тип T НАВЕРХУ, схема спрятана в optional-бренд.
+ * handle видит готовые поля body, клиент принимает обычный объект,
+ * рантайм достаёт схему из декларации роута по бренду.
+ */
+export type BodyMarker<T, S> = T & { readonly [__bodyBrand]?: S };
+
+/**
+ * `query: q<User>()` — несёт Query<User> в handle и в клиент.
+ */
+export function q<T>(): QueryMarker<T> {
+	return {} as QueryMarker<T>;
+}
+
+/**
+ * `body: b(schema)` — рантайм-identity (возвращает схему как есть, warp
+ * распарсит ей тело запроса), тип-уровень: прикрепляет распарсенный тип.
+ */
+export function b<S extends { _output: unknown }>(
+	schema: S,
+): BodyMarker<S["_output"], S> {
+	return schema as BodyMarker<S["_output"], S>;
+}
+
+// =============================================================================
+// Path-параметры: "/users/:id/posts/:postId" -> { id: string; postId: string }
+// =============================================================================
+
+export type ExtractParams<
+	Path,
+	Acc = {},
+> = Path extends `${string}:${infer Param}/${infer Rest}`
+	? ExtractParams<Rest, Acc & { [K in Param]: string }>
+	: Path extends `${string}:${infer Param}`
+		? Acc & { [K in Param]: string }
+		: Acc;
+
+export type HasParams<P> = P extends `${string}:${string}` ? true : false;
+
+// =============================================================================
+// Роуты
+// =============================================================================
+
+/** Методы в нижнем регистре. */
+export type HttpMethod = "get" | "post" | "put" | "patch" | "delete";
+
+/**
+ * Базовая форма роута. Поля query/params/body/validate объявлены optional —
+ * так reverse-mapped inference захватывает их литеральные типы.
+ */
+export type RouteCore = {
+	method: HttpMethod;
+	path: string;
+	query?: unknown;
+	params?: unknown;
+	body?: unknown;
+	validate?: unknown;
+	handle?: (ctx: any) => unknown;
+};
+
+/**
+ * Контекст handle. Строится ТОЛЬКО из одинарных индексов и keyof-условий —
+ * это жёсткое требование reverse-mapped inference (см. шапку файла).
+ *
+ * - query:  Query<T>, если объявлен `query: q<T>()`; иначе undefined
+ * - params: строгие ключи из path (сервер и клиент видят одно и то же);
+ *           переопределяется явным `params: <объект-тип>`
+ * - body:   распарсенный тип, если объявлен `body: b(schema)`; иначе undefined
+ * - req:    сырой web-standard Request — всегда
+ */
+export type HandleCtx<Def> = {
+	query: "query" extends keyof Def ? Def["query"] : undefined;
+	params: "params" extends keyof Def
+		? Def["params"]
+		: Def extends { path: infer P }
+			? ExtractParams<P>
+			: {};
+	body: "body" extends keyof Def ? Def["body"] : undefined;
+	req: Request;
+};
+
+/** Сырой ввод для validate: проверяйте и кидайте HttpError(400). */
+export type RawInput = {
+	query: unknown;
+	params: Record<string, string>;
+	body: unknown;
+	headers: Record<string, string>;
+};
+
+/**
+ * Шаблон роутера: пересечение, где слева — типизированные handle/validate
+ * (их контекст выводится из соседних полей литерала), справа — сам литерал.
+ * Omit исключает handle/validate — разрывает цикл вывода.
+ *
+ * ПОРЯДОК ЧЛЕНОВ ВАЖЕН: typed-член ПЕРВЫЙ, Def ПОСЛЕДНИЙ. ReturnType
+ * пересечения функций берёт ПОСЛЕДНЮЮ сигнатуру — юзерский handle остаётся
+ * последним, поэтому клиент видит точный возврат (User[], а не unknown).
+ */
+export type Typed<Def> = {
+	handle: (ctx: HandleCtx<Omit<Def, "handle" | "validate">>) => unknown;
+	validate?: (raw: RawInput) => unknown;
+} & Def;
+
+/**
+ * Роутер = объект, ключи — имена роутов.
+ * `<const R>` сохраняет литералы (path: "/users/:id" остаётся литералом).
+ */
+export declare function createRouter<const R extends Record<string, RouteCore>>(
+	routes: { [K in keyof R]: Typed<R[K]> },
+): R;
+
+// =============================================================================
+// Приложение
+// =============================================================================
+
+/** next() замыкает цепочку миддлварей в финальный ответ. */
+export type Next = () => Promise<Response>;
+
+/** Мидлварь: может пропустить (await next()), может ответить раньше. */
+export type Middleware = (
+	ctx: { req: Request },
+	next: Next,
+) => Promise<Response> | Response;
+
+/** Runtime-методы приложения; из дерева типов для клиента они отбрасываются. */
+export interface WarpRuntime {
+	fetch: (req: Request) => Promise<Response>;
+	listen: (port: number) => void;
+}
+
+/**
+ * Главный конфиг. Возвращает дерево роутов & runtime — его захватывает
+ * `export type App = typeof app`.
+ *
+ * ВАЖНО: без `<const C>` — const-модификатор в связке с intersection-возвратом
+ * стирает типы роутеров (readonly-переворот ломает ClientNode, проверено).
+ * Литералы путей сохраняются внутри самих роутеров (createRouter<const R>),
+ * поэтому warp'у const не нужен.
+ */
+export declare function warp<
+	C extends {
+		middlewares?: readonly Middleware[];
+		routes: object;
+	},
+>(config: C): C["routes"] & WarpRuntime;
+
+// =============================================================================
+// Ошибки
+// =============================================================================
+
+/** Кидайте из handle/validate — warp превратит в HTTP-ответ. */
+export declare class HttpError extends Error {
+	readonly status: number;
+	constructor(status: number, message?: string);
+}
+
+// =============================================================================
+// Клиент
+// =============================================================================
+
+/**
+ * Ввод клиентского вызова. Маркеры структурно равны целевым типам, поэтому
+ * юзер передаёт обычные объекты ({ query: {...}, body: {...} }).
+ * Поле обязательно, только если объявлено в роуте; query всегда опционален.
+ */
+export type ClientInput<Def> = ("query" extends keyof Def
+	? { query?: Def["query"] }
+	: {}) &
+	("body" extends keyof Def ? { body: Def["body"] } : {}) &
+	(Get<Def, "path"> extends `${string}:${string}`
+		? { params: ExtractParams<Get<Def, "path">> }
+		: {});
+
+/**
+ * Безопасная индексация: работает на пересечениях (Typed-роутах),
+ * где прямое сопоставление объекта через `extends { path: string }` — false.
+ */
+export type Get<N, K extends string> = K extends keyof N ? N[K] : never;
+
+/** Точный возврат handle юзера (последняя сигнатура пересечения). */
+export type RetOf<N> =
+	Get<N, "handle"> extends (...args: any) => infer R ? Awaited<R> : never;
+
+/**
+ * Рекурсивное дерево клиента. Диспетч через keyof-условие — оно работает
+ * на пересечениях, в отличие от сопоставления формы объекта.
+ * Функции (fetch/listen) отбрасываются key-remapping'ом.
+ */
+export type ClientNode<N> = "path" extends keyof N
+	? (input: ClientInput<N>) => Promise<RetOf<N>>
+	: N extends object
+		? { [K in keyof N as N[K] extends Function ? never : K]: ClientNode<N[K]> }
+		: never;
+
+/** Создаёт типизированное дерево fetch-функций, зеркалирующее App. */
+export declare function createClient<App extends object>(
+	baseUrl: string,
+): ClientNode<App>;

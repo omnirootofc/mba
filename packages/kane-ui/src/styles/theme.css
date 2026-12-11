@@ -1,0 +1,57 @@
+:root {
+	--uikit-colors-text: #101818;
+	--uikit-colors-subtext: #5a5646;
+	/* --uikit-colors-text-high: #081616; */
+
+	--uikit-colors-bg-low: #c4bda3;
+	--uikit-colors-bg: #eae0c8;
+	--uikit-colors-bg-opacity: #eae0c8c1;
+	--uikit-colors-bg-backdrop: #d3c3a3c1;
+	--uikit-colors-bg-high: #dfd2b5;
+	--uikit-colors-bg-high-opacity: #dfd2b5c1;
+
+	--uikit-colors-bg-alt: #261e19;
+	--uikit-colors-bg-alt-text: #fefefe;
+
+	--uikit-colors-primary: #a63a2b;
+	--uikit-colors-primary-active: #6c2920;
+	--uikit-colors-primary-text: #fefefe;
+
+	--uikit-colors-secondary: #627757;
+	--uikit-colors-secondary-active: #475042;
+	--uikit-colors-secondary-text: #101818;
+
+	--uikit-colors-tertiary: #2b4c65;
+	--uikit-colors-tertiary-active: #1d3241;
+	--uikit-colors-tertiary-text: #101818;
+
+	--uikit-colors-border: #b8a689;
+	--uikit-colors-border-active: #2e241e;
+
+	--uikit-colors-neutral: #d5c6a7;
+	--uikit-colors-neutral-active: #b8a88a;
+	--uikit-colors-neutral-text: #101818;
+
+	--uikit-colors-neutral-high: #cbb996;
+	--uikit-colors-neutral-high-active: #97835d;
+	--uikit-colors-neutral-high-text: #101818;
+}
+
+html,
+body {
+	color: var(--uikit-colors-text);
+	background-color: var(--uikit-colors-bg);
+}
+
+.uikit-action-transition {
+	transition:
+		color 90ms ease,
+		background-color 90ms ease,
+		scale 90ms ease,
+		width 90ms ease,
+		height 90ms ease;
+}
+
+.uikit-action-transition:active {
+	scale: 0.95;
+}

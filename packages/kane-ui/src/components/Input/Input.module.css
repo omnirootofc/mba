@@ -1,0 +1,29 @@
+.input {
+	color: var(--uikit-colors-text);
+	background-color: var(--uikit-colors-bg-high);
+	border: none;
+	border-radius: 15px;
+	font-size: 17px;
+	outline: none;
+	padding: 12px;
+
+	& input {
+		color: var(--uikit-colors-text);
+		color: red;
+
+		background-color: var(--uikit-colors-bg-high);
+		font-size: 17px;
+
+		outline: none;
+
+		border: none;
+
+		&::placeholder {
+			color: var(--uikit-colors-subtext);
+		}
+	}
+
+	&:focus-within {
+		outline: 2px solid var(--uikit-colors-primary);
+	}
+}
