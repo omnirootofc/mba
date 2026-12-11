@@ -1,21 +1,20 @@
-# mba
+# My Best Applications
 
-To install dependencies:
+## Install
 
 ```bash
 bun install
 ```
 
-To run:
+## Run
 
-```bash
-bun run index.ts
-```
+- Kaizen: bun kaizen dev
 
-To type check:
+## Applications
 
-```bash
-bun check
-```
+- Kaizen
 
-This project was created using `bun init` in bun v1.4.3. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+## Packages
+
+- kane-ui
+- kane-utils
