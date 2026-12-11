@@ -41,27 +41,7 @@ export const HabitRecordItem: React.FC<Props> = ({ record, ...rest }) => {
 
 		habitRecordUpdate({ id: record.id, data: { value: record.value === 1 ? 0 : 1 } });
 
-		// if (!record) {
-		// };
-		// 	const nextCompletedState = !completed;
-		// 	setCompleted(nextCompletedState);
-		// 	if (habitRecord?.length) {
-		// 		updateHabitRecord({
-		// 			id: habitRecord[0].$id,
-		// 			vars: { completed: nextCompletedState },
-		// 		});
-		// 		// toaster.create({ title: "Record already exist" });
-		// 	} else {
-		// 		createHabitRecord({
-		// 			date: record.date,
-		// 			habit_id: record.habit_id,
-		// 			completed: nextCompletedState,
-		// 			// id: habitRecord[0].$id,
-		// 			// vars: { completed: nextCompletedState },
-		// 		});
-		// 		toaster.create({ title: "Record not found" });
-		// 	}
-		// 	console.log({ habitRecord });
+
 	};
 
 	return (

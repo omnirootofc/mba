@@ -69,7 +69,7 @@ class KaizenDB extends Dexie {
 		this.version(1).stores({
 			systems: "id, title",
 			habits: "id, title, target, kind, unit, status, system_id",
-			habits_records: "id,  date, value, target, kind, unit, habit_id",
+			habits_records: "id,  date, value, target, kind, unit, habit_id, [habit_id+date]",
 			// metrics: "id, title, target",
 			// metrics_records: "id, title, date, value,target,metric_id",
 		});

@@ -12,8 +12,9 @@ export const SystemsSection = (_options: SystemsSectionProps) => {
 		<Card>
 			<Section.Root>
 				<Section.Header>
-					<Section.HeaderLeft>
-						<Typo variant="headline">Habits</Typo>
+					<Section.HeaderLeft direction={"column"} gap={"0px"}>
+						<Typo variant="headline">Systems</Typo>
+						<Typo variant="subtext">Organize your routine, metrics, etc.</Typo>
 					</Section.HeaderLeft>
 					<Section.HeaderRight>
 						<IconButton onClick={() => systemsCreateModal.open()}>
