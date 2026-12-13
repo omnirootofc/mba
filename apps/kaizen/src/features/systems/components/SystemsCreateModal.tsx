@@ -1,4 +1,4 @@
-import { Button, Input, Modal } from "@kane-ui/react";
+import { Button, Input, Sheet } from "@kane-ui/react";
 import { useForm } from "@tanstack/react-form";
 import type { SystemCreate } from "@/api/db.ts";
 import { useSystemCreate } from "@/features/systems/api/systems.api.ts";
@@ -20,7 +20,7 @@ export const SystemsCreateModal = () => {
 	});
 
 	return (
-		<Modal
+		<Sheet
 			isOpen={systemsCreateModal.isOpen}
 			onChange={systemsCreateModal.set}
 			title="Create system"
@@ -37,6 +37,6 @@ export const SystemsCreateModal = () => {
 					<Input value={state.value} onChange={(e) => handleChange(e.target.value)} onBlur={handleBlur} />
 				)}
 			</form.Field>
-		</Modal>
+		</Sheet>
 	);
 };

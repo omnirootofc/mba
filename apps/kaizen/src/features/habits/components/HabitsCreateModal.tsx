@@ -1,4 +1,4 @@
-import { Button, Flex, Input, Modal, Typo } from "@kane-ui/react";
+import { Button, Flex, Input, Sheet, Typo } from "@kane-ui/react";
 import { useForm } from "@tanstack/react-form";
 import { Fragment } from "react/jsx-runtime";
 import type { HabitCreate } from "@/api/db.ts";
@@ -28,7 +28,7 @@ export const HabitsCreateModal = () => {
 	});
 
 	return (
-		<Modal
+		<Sheet
 			isOpen={habitsCreateModal.isOpen}
 			onChange={habitsCreateModal.set}
 			title="Create habit"
@@ -122,6 +122,6 @@ export const HabitsCreateModal = () => {
 					/>
 				)}
 			</form.Field>
-		</Modal>
+		</Sheet>
 	);
 };

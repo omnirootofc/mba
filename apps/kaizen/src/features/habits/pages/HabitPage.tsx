@@ -37,11 +37,12 @@ export const HabitPage = () => {
 
 	const onDeleteHabitClick = () => {
 		if (!habit) return;
+		const systemId = habit.system_id
 		removeHabit(
 			{ id: habit?.id },
 			{
 				onSuccess: () => {
-					navigate({ to: "/systems/$systemId", params: { systemId: habit?.system_id } });
+					navigate({ to: "/systems/$systemId", params: { systemId } });
 				},
 			},
 		);
