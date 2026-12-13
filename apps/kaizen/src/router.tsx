@@ -3,6 +3,7 @@ import { HabitPage } from "@/features/habits/pages/HabitPage.tsx";
 import { SystemPage } from "@/features/systems/pages/SystemPage.tsx";
 import { HomePage } from "@/pages/HomePage.tsx";
 import { ManagePage } from "@/pages/ManagePage.tsx";
+import { TasksPage } from "@/pages/TasksPage.tsx";
 import { RootLayout } from "@/root.tsx";
 
 export const rootRoute = createRootRoute({
@@ -45,7 +46,16 @@ export const HabitRoute = createRoute({
 	component: () => <HabitPage />,
 });
 
-const routeTree = rootRoute.addChildren([HomeRoute, ManageRoute, SystemRoute, HabitRoute]);
+export const TasksRoute = createRoute({
+	path: "/tasks",
+	getParentRoute: () => rootRoute,
+	staticData: {
+		title: "Tasks",
+	},
+	component: () => <TasksPage />,
+});
+
+const routeTree = rootRoute.addChildren([HomeRoute, ManageRoute, SystemRoute, HabitRoute, TasksRoute]);
 
 export type AllPaths = LinkProps["to"];
 export type AllParams = LinkProps["params"];

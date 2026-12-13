@@ -1,11 +1,12 @@
 import { BottomNavigation, Flex } from "@kane-ui/react";
-import { IconHome, IconLayoutGrid } from "@tabler/icons-react";
+import { IconHome, IconLayoutGrid, IconListCheck } from "@tabler/icons-react";
 import { Link, Outlet, useLocation } from "@tanstack/react-router";
 import { Header } from "@/components/Header.tsx";
 import { DateSelectModal } from "@/components/modals/DateSelectModal.tsx";
 import { ManageMainModal } from "@/components/modals/ManageMainModal.tsx";
 import { HabitsCreateModal } from "@/features/habits/components/HabitsCreateModal.tsx";
 import { SystemsCreateModal } from "@/features/systems/components/SystemsCreateModal.tsx";
+import { TaskCreateModal } from "@/features/tasks/components/modals/TaskCreateModal.tsx";
 
 export const RootLayout = () => {
 	const path = useLocation().pathname;
@@ -30,6 +31,13 @@ export const RootLayout = () => {
 					icon={<IconHome />}
 					asLink={<Link to={"/"} />}
 					isActive={path == "/"}
+					color={"bg-alt-text"}
+				/>
+				<BottomNavigation.Item
+					title="Tasks"
+					icon={<IconListCheck />}
+					asLink={<Link to={"/tasks"} />}
+					isActive={path == "/tasks"}
 					color={"bg-alt-text"}
 				/>
 				<BottomNavigation.Item
@@ -67,6 +75,7 @@ export const RootLayout = () => {
 
 			<ManageMainModal />
 			<DateSelectModal />
+			<TaskCreateModal />
 			{/* <DaySelectModalOld /> */}
 			<HabitsCreateModal />
 			<SystemsCreateModal />

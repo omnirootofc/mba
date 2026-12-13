@@ -7,13 +7,15 @@ export interface System {
 
 export type SystemCreate = Omit<System, "id">;
 
+type Status = "active" | "paused" | "archived";
+
 export interface Habit {
 	id: string;
 	title: string;
 	target: string | number | boolean;
 	kind: "toggle" | "numeric";
 	unit: string;
-	status: "active" | "paused" | "archived";
+	status: Status;
 	system_id: string;
 }
 
@@ -32,10 +34,15 @@ export type HabitRecordCreate = Omit<HabitRecord, "id">;
 export interface Task {
 	id: string;
 	title: string;
-	date: string;
-	time: string;
+	date?: string;
+	time?: string;
 	completed: boolean;
+	status: Status;
+	order: number;
 }
+
+export type TaskCreate = Omit<Task, "id" | "order">;
+export type TaskUpdate = Partial<Omit<Task, "id">>;
 
 // export interface Metric {
 // 	id: string;
@@ -60,6 +67,7 @@ class KaizenDB extends Dexie {
 	systems!: EntityTable<System, "id">;
 	habits!: EntityTable<Habit, "id">;
 	habits_records!: EntityTable<HabitRecord, "id">;
+	tasks!: EntityTable<Task, "id">;
 	// metrics!: EntityTable<Metric, "id">;
 	// metrics_records!: EntityTable<MetricRecord, "id">;
 
@@ -70,8 +78,7 @@ class KaizenDB extends Dexie {
 			systems: "id, title",
 			habits: "id, title, target, kind, unit, status, system_id",
 			habits_records: "id,  date, value, target, kind, unit, habit_id, [habit_id+date]",
-			// metrics: "id, title, target",
-			// metrics_records: "id, title, date, value,target,metric_id",
+			tasks: "id, title, date, time, completed, status, order",
 		});
 	}
 }

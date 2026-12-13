@@ -18,6 +18,9 @@ export const useModals = createModalsSystem({
 		view: null,
 		create: null,
 	},
+	tasks: {
+		create: null as any,
+	},
 	habits: {
 		view: null,
 		create: null as any as UseModals["habits"]["create"],
