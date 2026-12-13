@@ -22,6 +22,9 @@ const themeConfig = defineConfig({
 				text: { value: "var(--uikit-colors-text)" },
 				subtext: { value: "var(--uikit-colors-subtext)" },
 
+				border: { value: "var(--uikit-colors-border)" },
+				"border-active": { value: "var(--uikit-colors-border-active)" },
+
 				bg: { value: "var(--uikit-colors-bg)" },
 				"bg-opacity": { value: "var(--uikit-colors-bg-opacity)" },
 				"bg-backdrop": { value: "var(--uikit-colors-bg-backdrop)" },
@@ -31,13 +34,13 @@ const themeConfig = defineConfig({
 				"bg-alt": { value: "var(--uikit-colors-bg-alt)" },
 				"bg-alt-text": { value: "var(--uikit-colors-bg-alt-text)" },
 
-				accent: { value: "var(--uikit-colors-accent)" },
-				"accent-text": { value: "var(--uikit-colors-accent-text)" },
-				"accent-active": { value: "var(--uikit-colors-accent-active)" },
-
 				primary: { value: "var(--uikit-colors-primary)" },
 				"primary-text": { value: "var(--uikit-colors-primary-text)" },
 				"primary-active": { value: "var(--uikit-colors-primary-active)" },
+
+				secondary: { value: "var(--uikit-colors-secondary)" },
+				"secondary-text": { value: "var(--uikit-colors-secondary-text)" },
+				"secondary-active": { value: "var(--uikit-colors-secondary-active)" },
 
 				neutral: { value: "var(--uikit-colors-neutral)" },
 				"neutral-text": { value: "var(--uikit-colors-neutral-text)" },
