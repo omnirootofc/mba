@@ -64,7 +64,8 @@ export const WeekPanel = () => {
 									direction={"column"}
 									p="8px 2px"
 									color={isSelected ? "primary-text" : "subtext"}
-									bg={isSelected ? "primary" : "bg-highest"}
+									bg={isSelected ? "primary" : "neutral"}
+									_hover={{bg: isSelected ? "primary-active" : "neutral-active"}}
 									borderRadius={"15px"}
 									justify={"center"}
 									align={"center"}

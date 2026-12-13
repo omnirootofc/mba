@@ -1,5 +1,5 @@
-import { Flex, List, Modal, Typo } from "@kane-ui/react";
-import { IconFolder, IconSettings2 } from "@tabler/icons-react";
+import { Flex, List, Sheet, Typo } from "@kane-ui/react";
+import { IconSettings2 } from "@tabler/icons-react";
 import { useModals } from "@/hooks/useModals.tsx";
 
 export const ManageMainModal = () => {
@@ -7,7 +7,7 @@ export const ManageMainModal = () => {
 	const systemsCreateModal = useModals("systems", "create");
 
 	return (
-		<Modal isOpen={manageMainModal.isOpen} onChange={manageMainModal.set} title="Manage Actions">
+		<Sheet isOpen={manageMainModal.isOpen} onChange={manageMainModal.set} title="Manage Actions">
 			<List.Root>
 				<List.Item
 					gap={"8px"}
@@ -25,7 +25,7 @@ export const ManageMainModal = () => {
 						<Typo variant="text">Systems help you organize your routine, metrics, etc.</Typo>
 					</Flex>
 				</List.Item>
-				<List.Item gap={"8px"} align={"center"}>
+				{/* <List.Item gap={"8px"} align={"center"}>
 					<Flex h={"100%"} p={"8px"} borderRadius={"12px"} color={"primary-text"} bg={"primary"}>
 						<IconFolder />
 					</Flex>
@@ -33,8 +33,8 @@ export const ManageMainModal = () => {
 						<Typo variant="headline">Create project</Typo>
 						<Typo variant="text">Track progress in your projects with kanban</Typo>
 					</Flex>
-				</List.Item>
+				</List.Item> */}
 			</List.Root>
-		</Modal>
+		</Sheet>
 	);
 };
