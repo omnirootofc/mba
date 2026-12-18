@@ -1,0 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+* {
+	font-family: "Open Sans", "system-ui" !important;
+}
+
+main {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+
+	padding: 8px;
+	/* margin-top: 20px; */
+	padding-bottom: 120px;
+}
+
+@media screen and (min-width: 500px) {
+	body {
+		background-color: var(--uikit-colors-bg-low) !important;
+	}
+
+	main {
+		margin-top: 80px;
+		border-radius: 42px;
+	}
+
+	#root {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		height: 100dvh;
+	}
+
+	#container {
+		width: 500px;
+		height: 90dvh;
+		background-color: var(--uikit-colors-bg);
+		border-radius: 42px;
+	}
+}
