@@ -2,7 +2,7 @@ import * as cui from "@chakra-ui/react";
 import clsx from "clsx";
 
 export type ButtonVariant = "solid" | "outline" | "ghost";
-export type ButtonPalette = "accent" | "primary" | "neutral";
+export type ButtonPalette = "accent" | "primary" | "neutral" | "neutral-high";
 export type ButtonSize = "sm" | "md" | "lg";
 
 interface ButtonProps extends Omit<cui.ButtonProps, "variant"> {
@@ -20,6 +20,7 @@ export const Button = ({ variant = "solid", palette = "neutral", className, ...r
 			px={"12px"}
 			py={"6px"}
 			borderRadius={"12px"}
+			textWrap={"nowrap"}
 			fontSize={"17px"}
 			className={clsx("uikit-action-transition", className)}
 			cursor={"pointer"}
