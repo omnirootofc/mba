@@ -10,14 +10,10 @@ export interface TypoProps extends cui.SpanProps {
 }
 
 export const Typo = ({ variant, size, weight, ...rest }: TypoProps) => {
-	return <cui.Span {...getTextStyles(variant, size, weight)} {...rest} />;
+	return <cui.Span lineHeight={"100%"} {...getTextStyles(variant, size, weight)} {...rest} />;
 };
 
-const getTextStyles = (
-	variant?: TypoSize,
-	size?: TypoSize,
-	weight?: TypoWeight,
-): cui.SpanProps => {
+const getTextStyles = (variant?: TypoSize, size?: TypoSize, weight?: TypoWeight): cui.SpanProps => {
 	const sizes: Record<TypoSize, string> = {
 		title: "21px",
 		headline: "17px",
