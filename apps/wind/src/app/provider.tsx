@@ -28,7 +28,7 @@ export const GlobalProvider = () => {
 					color={"bg-alt-text"}
 				/>
 				<BottomNavigation.Item
-					title="Tasks"
+					title="Locations"
 					icon={<IconMap />}
 					asLink={<Link to={"/locations"} />}
 					isActive={path == "/locations"}
