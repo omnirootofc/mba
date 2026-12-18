@@ -1,17 +1,17 @@
 .input {
 	color: var(--uikit-colors-text);
-	background-color: var(--uikit-colors-bg-high);
+	background-color: var(--uikit-colors-neutral);
 	border: none;
 	border-radius: 15px;
 	font-size: 17px;
 	outline: none;
-	padding: 12px;
 
 	& input {
+		height: 100%;
 		color: var(--uikit-colors-text);
-		color: red;
+		border-radius: 15px;
 
-		background-color: var(--uikit-colors-bg-high);
+		/* background-color: var(--uikit-colors-bg-high); */
 		font-size: 17px;
 
 		outline: none;
