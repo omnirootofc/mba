@@ -1,30 +1,31 @@
 import { Flex, List, Sheet, Typo } from "@kane-ui/react";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { LocationItem } from "@/components/LocationItem.tsx";
 import { useSheets } from "@/shared/hooks/useSheets.tsx";
 import { openmeteo } from "@/shared/lib/openmeteo.ts";
 
-const useDebouncedValue = (value: any, delay: number) => {
-	const [debounced, setDebounced] = useState(value);
-	const timerRef = useRef<ReturnType<typeof setTimeout>>(null);
+export function useDebounce<T>(value: T, delay: number): T {
+	const [debouncedValue, setDebouncedValue] = useState<T>(value);
 
 	useEffect(() => {
-		if (timerRef.current) {
-			clearTimeout(timerRef.current);
-		}
-		timerRef.current = setTimeout(() => {}, delay);
-		return () => clearTimeout(timerRef.current as number);
-	}, [value]);
+		const timer = setTimeout(() => {
+			setDebouncedValue(value);
+		}, delay);
 
-	return [debounced];
-};
+		return () => {
+			clearTimeout(timer);
+		};
+	}, [value, delay]);
+
+	return debouncedValue;
+}
 
 export const LocationsSearchSheet = () => {
 	const { isOpen, set } = useSheets("locations", "search");
 
 	const [searchValue, setSearchValue] = useState("");
-	const [debouncedSearchValue] = useDebouncedValue(searchValue, 800);
+	const debouncedSearchValue = useDebounce(searchValue, 800);
 
 	const {
 		data: searchedLocations,
