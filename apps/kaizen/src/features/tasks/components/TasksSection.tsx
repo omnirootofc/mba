@@ -10,7 +10,7 @@ interface TasksSectionProps {
 	options?: UseTasksListOptions;
 }
 
-export const TasksSection = ({ disciplineId, options }: TasksSectionProps) => {
+export const TasksSection = ({ disciplineId }: TasksSectionProps) => {
 	const tasksCreateModal = useModals("tasks", "create");
 	const { data } = useTasksList({ disciplineId });
 

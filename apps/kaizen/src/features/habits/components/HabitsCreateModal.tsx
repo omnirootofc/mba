@@ -1,4 +1,4 @@
-import { Button, Flex, Input, Sheet, Typo } from "@kane-ui/react";
+import { Button, Flex, Input, Input2, Sheet, Typo } from "@kane-ui/react";
 import { useForm } from "@tanstack/react-form";
 import { Fragment } from "react/jsx-runtime";
 import type { HabitCreate } from "@/api/dbold";
@@ -42,12 +42,7 @@ export const HabitsCreateModal = () => {
 		>
 			<form.Field name="title">
 				{({ state, handleChange, handleBlur }) => (
-					<Input
-						placeholder="Title"
-						value={state.value}
-						onChange={(e) => handleChange(e.target.value)}
-						onBlur={handleBlur}
-					/>
+					<Input placeholder="Title" value={state.value} onChange={handleChange} onBlur={handleBlur} />
 				)}
 			</form.Field>
 			<form.Field name="kind">
@@ -84,10 +79,10 @@ export const HabitsCreateModal = () => {
 									{({ state, handleChange, handleBlur }) => {
 										if (typeof state.value === "boolean") return;
 										return (
-											<Input
+											<Input2
 												placeholder="Target"
 												value={state.value}
-												onChange={(e) => handleChange(e.target.value)}
+												onChange={handleChange}
 												onBlur={handleBlur}
 											/>
 										);
@@ -97,10 +92,10 @@ export const HabitsCreateModal = () => {
 									{({ state, handleChange, handleBlur }) => {
 										if (typeof state.value === "boolean") return;
 										return (
-											<Input
+											<Input2
 												placeholder="Unit"
 												value={state.value}
-												onChange={(e) => handleChange(e.target.value)}
+												onChange={handleChange}
 												onBlur={handleBlur}
 											/>
 										);
@@ -114,12 +109,7 @@ export const HabitsCreateModal = () => {
 
 			<form.Field name="system_id">
 				{({ state, handleChange, handleBlur }) => (
-					<Input
-						placeholder="system_id"
-						value={state.value}
-						onChange={(e) => handleChange(e.target.value)}
-						onBlur={handleBlur}
-					/>
+					<Input placeholder="system_id" value={state.value} onChange={handleChange} onBlur={handleBlur} />
 				)}
 			</form.Field>
 		</Sheet>

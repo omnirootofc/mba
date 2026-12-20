@@ -6,7 +6,7 @@ interface TaskItemProps {
 	task: Task;
 }
 
-export const TaskItem = ({ task, ...rest }: TaskItemProps) => {
+export const TaskItem = ({ task }: TaskItemProps) => {
 	const { mutate: updateTask } = useTaskUpdate();
 
 	const onTaskToggle = (completed: boolean) => {

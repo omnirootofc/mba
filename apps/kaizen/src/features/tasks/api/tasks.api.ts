@@ -1,10 +1,8 @@
-import { createMutation } from "@kane-ui/utils";
 import type { Selector } from "@signaldb/core";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { v7 } from "uuid";
 import { client } from "@/api/api.ts";
 import { type Discipline, db, type Task, type TaskCreate, type TaskUpdate } from "@/api/db.ts";
-import { consts } from "@/consts/global.consts.ts";
 
 export interface UseTasksListOptions {
 	disciplineId?: Discipline["id"];
@@ -107,47 +105,47 @@ export const useTaskUpdate = () => {
 // 	},
 // });
 
-export interface UseTaskReorderOptions {
-	id: string;
-	prevOrder: number | null;
-	nextOrder: number | null;
-}
+// export interface UseTaskReorderOptions {
+// 	id: string;
+// 	prevOrder: number | null;
+// 	nextOrder: number | null;
+// }
 
-export const useTaskReorder = createMutation<UseTaskReorderOptions, void>()({
-	name: "task",
-	mutationKey: ["reorder"],
-	mutationFn: async ({ id, prevOrder, nextOrder }) => {
-		let newOrder: number;
+// export const useTaskReorder = createMutation<UseTaskReorderOptions, void>()({
+// 	name: "task",
+// 	mutationKey: ["reorder"],
+// 	mutationFn: async ({ id, prevOrder, nextOrder }) => {
+// 		let newOrder: number;
 
-		if (prevOrder === null && nextOrder !== null) {
-			// Бросили в самый верх
-			newOrder = nextOrder - consts.orderStep;
-		} else if (prevOrder !== null && nextOrder === null) {
-			// Бросили в самый низ
-			newOrder = prevOrder + consts.orderStep;
-		} else if (prevOrder !== null && nextOrder !== null) {
-			// Бросили между двумя задачами
-			newOrder = (prevOrder + nextOrder) / 2;
-		} else {
-			newOrder = consts.orderStep;
-		}
+// 		if (prevOrder === null && nextOrder !== null) {
+// 			// Бросили в самый верх
+// 			newOrder = nextOrder - consts.orderStep;
+// 		} else if (prevOrder !== null && nextOrder === null) {
+// 			// Бросили в самый низ
+// 			newOrder = prevOrder + consts.orderStep;
+// 		} else if (prevOrder !== null && nextOrder !== null) {
+// 			// Бросили между двумя задачами
+// 			newOrder = (prevOrder + nextOrder) / 2;
+// 		} else {
+// 			newOrder = consts.orderStep;
+// 		}
 
-		await db.tasks.update(id, { order: newOrder });
+// 		await db.tasks.update(id, { order: newOrder });
 
-		// Если зазор схлопнулся до опасного минимума — пересчитываем всю таблицу
-		if (prevOrder !== null && nextOrder !== null && Math.abs(nextOrder - prevOrder) < 0.001) {
-			await db.transaction("rw", db.tasks, async () => {
-				const allTasks = await db.tasks.orderBy("order").toArray();
-				await db.tasks.bulkPut(
-					allTasks.map((t, index) => ({
-						...t,
-						order: (index + 1) * consts.orderStep,
-					})),
-				);
-			});
-		}
-	},
-	onSuccess: () => {
-		client.invalidateQueries({ queryKey: ["get", "tasks"] });
-	},
-});
+// 		// Если зазор схлопнулся до опасного минимума — пересчитываем всю таблицу
+// 		if (prevOrder !== null && nextOrder !== null && Math.abs(nextOrder - prevOrder) < 0.001) {
+// 			await db.transaction("rw", db.tasks, async () => {
+// 				const allTasks = await db.tasks.orderBy("order").toArray();
+// 				await db.tasks.bulkPut(
+// 					allTasks.map((t, index) => ({
+// 						...t,
+// 						order: (index + 1) * consts.orderStep,
+// 					})),
+// 				);
+// 			});
+// 		}
+// 	},
+// 	onSuccess: () => {
+// 		client.invalidateQueries({ queryKey: ["get", "tasks"] });
+// 	},
+// });

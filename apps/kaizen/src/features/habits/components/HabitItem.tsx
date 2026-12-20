@@ -29,9 +29,9 @@ export const HabitItem = ({ habit }: HabitItemProps) => {
 						{system && (
 							// <SystemItem system={system} />
 							<Badge asChild>
-								<Link to="/systems/$systemId" params={{ systemId: system.id }}>
+								{/* <Link to="/discipline/$disciplineId" params={{ systemId: system.id }}>
 									{system?.title}
-								</Link>
+								</Link> */}
 							</Badge>
 							// <Flex bg={"neutral-high"} p={"4px 8px"} borderRadius={"12px"}>
 							// </Flex>

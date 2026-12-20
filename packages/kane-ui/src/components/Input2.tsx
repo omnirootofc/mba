@@ -5,7 +5,7 @@ export interface Input2Props
 	extends Omit<DetailedHTMLProps<InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, "onChange"> {
 	placeholder?: string;
 
-	value?: string;
+	value?: string | number;
 	onChange?: (newValue: string) => void;
 }
 

@@ -8,7 +8,7 @@ interface SystemItemProps {
 export const SystemItem = ({ system, ...rest }: SystemItemProps) => {
 	return (
 		<SplitRow.Root w={"100%"} asChild {...rest}>
-			<Link to="/systems/$systemId" params={{ systemId: system.id }}>
+			<Link to="/" params={{ systemId: system.id }}>
 				<SplitRow.Item>{system.title}</SplitRow.Item>
 				<SplitRow.Item></SplitRow.Item>
 			</Link>

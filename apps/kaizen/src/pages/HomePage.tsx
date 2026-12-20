@@ -1,21 +1,9 @@
-import { IconPicker } from "@kane-ui/react";
-import { useQuery } from "@tanstack/react-query";
-import { Fragment, useState } from "react";
-import { db } from "@/api/db.ts";
+import { Fragment } from "react";
 
 export const HomePage = () => {
-	const [a, setA] = useState("");
-	const { data } = useQuery({
-		queryKey: ["tasks"],
-		queryFn: () => {
-			return db.tasks.find({}).fetch();
-		},
-	});
-
 	return (
 		<Fragment>
 			{/* <LazyIcon name="Avocado" weight="duotone" size={42} /> */}
-			<IconPicker value={a} onChange={setA} />
 			{/* <Flex>
 				<form
 					onSubmit={(e) => {

@@ -12,7 +12,7 @@ const route = getRouteApi("/habits/$habitId");
 
 export const HabitPage = () => {
 	const { habitId } = route.useParams();
-	const navigate = route.useNavigate();
+	// const navigate = route.useNavigate();
 
 	const { habit } = useHabit({ id: habitId });
 	const { habit_records } = useHabitRecords({ habit_id: habitId });
@@ -37,12 +37,12 @@ export const HabitPage = () => {
 
 	const onDeleteHabitClick = () => {
 		if (!habit) return;
-		const systemId = habit.system_id
+		// const systemId = habit.system_id;
 		removeHabit(
 			{ id: habit?.id },
 			{
 				onSuccess: () => {
-					navigate({ to: "/systems/$systemId", params: { systemId } });
+					// navigate({ to: "/systems/$systemId", params: { systemId } });
 				},
 			},
 		);

@@ -1,4 +1,4 @@
-import { Button, Input, Sheet } from "@kane-ui/react";
+import { Button, Input2, Sheet } from "@kane-ui/react";
 import { useForm } from "@tanstack/react-form";
 import type { SystemCreate } from "@/api/dbold";
 import { useSystemCreate } from "@/features/systems/api/systems.api.ts";
@@ -34,7 +34,7 @@ export const SystemsCreateModal = () => {
 		>
 			<form.Field name="title">
 				{({ state, handleChange, handleBlur }) => (
-					<Input value={state.value} onChange={(e) => handleChange(e.target.value)} onBlur={handleBlur} />
+					<Input2 value={state.value} onChange={handleChange} onBlur={handleBlur} />
 				)}
 			</form.Field>
 		</Sheet>
