@@ -11,6 +11,10 @@ export const Badge = ({ children, ...rest }: BadgeProps) => {
 			p={"4px 8px"}
 			borderRadius={"12px"}
 			className="uikit-action-transition"
+			_icon={{
+				w: "16px",
+				h: "16px",
+			}}
 			{...rest}
 		>
 			{children}

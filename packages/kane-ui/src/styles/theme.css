@@ -7,11 +7,9 @@
 	--uikit-colors-bg: #eae0c8;
 	--uikit-colors-bg-opacity: #eae0c8c1;
 	--uikit-colors-bg-backdrop: #d3c3a3c1;
-	--uikit-colors-bg-high: #dfd2b5;
-	--uikit-colors-bg-high-opacity: #dfd2b5c1;
 
-	--uikit-colors-bg-alt: #261e19;
-	--uikit-colors-bg-alt-text: #fefefe;
+	--uikit-colors-alt: #261e19;
+	--uikit-colors-alt-text: #fefefe;
 
 	--uikit-colors-primary: #a63a2b;
 	--uikit-colors-primary-active: #6c2920;
@@ -28,13 +26,9 @@
 	--uikit-colors-border: #b8a689;
 	--uikit-colors-border-active: #2e241e;
 
-	--uikit-colors-neutral: #d5c6a7;
-	--uikit-colors-neutral-active: #b8a88a;
+	--uikit-colors-neutral: #b09a6640;
+	--uikit-colors-neutral-active: #b09a6655;
 	--uikit-colors-neutral-text: #101818;
-
-	--uikit-colors-neutral-high: #cbb996;
-	--uikit-colors-neutral-high-active: #97835d;
-	--uikit-colors-neutral-high-text: #101818;
 }
 
 html,

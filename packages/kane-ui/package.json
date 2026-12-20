@@ -26,7 +26,8 @@
     "react": "catalog:",
     "motion": "catalog:",
     "dayjs": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "@phosphor-icons/react": "catalog:"
   },
   "devDependencies": {
     "@types/node": "^25.6.2",

@@ -57,7 +57,7 @@ export const DatePicker = ({ value, onChange, showTodayButton = true }: DatePick
 			borderRadius={"20px"}
 		>
 			<HStack w={"100%"} justify={"center"} align={"center"}>
-				<HStack gap={"4px"} bg={"bg-high"} borderRadius={"12px"}>
+				<HStack gap={"4px"} bg={"neutral"} borderRadius={"12px"}>
 					<IconButton variant={"ghost"} onClick={() => setViewDate((prev) => prev.subtract(1, "month"))}>
 						<IconChevronLeft />
 					</IconButton>

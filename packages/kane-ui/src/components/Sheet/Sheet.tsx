@@ -245,8 +245,8 @@ export const Sheet = ({
 							</Flex>
 						)}
 
-						<Flex justify="space-between" align="flex-start" w="100%">
-							<Flex direction="column">
+						<Flex justify="space-between" align="center" w="100%">
+							<Flex direction="column" justify={"center"}>
 								{title && <Typo variant="headline">{title}</Typo>}
 								{description && <Typo color="subtext">{description}</Typo>}
 							</Flex>
@@ -264,9 +264,9 @@ export const Sheet = ({
 					</Flex>
 
 					{(negativeSlot || positiveSlot) && (
-						<Flex className={styles.footer} justify="space-between" mt="auto" w="100%">
-							<Flex>{negativeSlot}</Flex>
-							<Flex>{positiveSlot}</Flex>
+						<Flex gap={"8px"} className={styles.footer} justify="space-between" mt="auto" w="100%">
+							{negativeSlot}
+							{positiveSlot}
 						</Flex>
 					)}
 				</Flex>

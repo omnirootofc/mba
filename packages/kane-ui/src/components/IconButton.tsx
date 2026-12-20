@@ -6,6 +6,7 @@ interface ButtonProps {
 	size?: ButtonSize;
 	variant?: ButtonVariant;
 	palette?: ButtonPalette;
+	shape?: "cirlce" | "pill";
 }
 
 export type IconButtonProps = ButtonProps & Omit<cui.ButtonProps, "variant" | "size">;
@@ -13,12 +14,50 @@ export type IconButtonProps = ButtonProps & Omit<cui.ButtonProps, "variant" | "s
 export const IconButton = ({
 	variant = "solid",
 	palette = "neutral",
+	shape = "cirlce",
 	size = "md",
 	className,
 	...rest
 }: IconButtonProps) => {
-	const bwh = size === "sm" ? "32px" : size === "md" ? "40px" : size === "lg" ? "48px" : "40px";
-	const iwh = size === "sm" ? "20px" : size === "md" ? "24px" : size === "lg" ? "28px" : "24px";
+	let bw = "0px";
+	let bh = "0px";
+	let biwh = "0px";
+
+	if (shape === "cirlce") {
+		if (size === "sm") {
+			bw = "32px";
+			bh = "32px";
+			biwh = "15px";
+		}
+		if (size === "md") {
+			bw = "40px";
+			bh = "40px";
+			biwh = "20px";
+		}
+		if (size === "lg") {
+			bw = "48px";
+			bh = "48px";
+			biwh = "25px";
+		}
+	}
+
+	if (shape === "pill") {
+		if (size === "sm") {
+			bw = "32px";
+			bh = "25px";
+			biwh = "15px";
+		}
+		if (size === "md") {
+			bw = "40px";
+			bh = "32px";
+			biwh = "20px";
+		}
+		if (size === "lg") {
+			bw = "48px";
+			bh = "40px";
+			biwh = "25px";
+		}
+	}
 
 	return (
 		<cui.Button
@@ -26,14 +65,14 @@ export const IconButton = ({
 			alignItems="center"
 			justifyContent="center"
 			gap="4px"
-			w={bwh}
-			h={bwh}
+			w={bw}
+			h={bh}
 			p={0}
 			cursor={"pointer"}
 			css={{
 				"& > svg": {
-					w: iwh,
-					h: iwh,
+					w: biwh,
+					h: biwh,
 				},
 			}}
 			borderRadius={{ base: "24px" }}

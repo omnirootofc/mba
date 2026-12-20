@@ -189,7 +189,7 @@ const Root = ({ children, ...rest }: BottomNavigationRootProps) => {
 				bottom={"8px"}
 				left={"50%"}
 				transform={"translateX(-50%)"}
-				bg={"bg-high"}
+				bg={"neutral"}
 				borderRadius={"100px"}
 				p={"8px"}
 				gap={"4px"}
@@ -202,7 +202,7 @@ const Root = ({ children, ...rest }: BottomNavigationRootProps) => {
 					top={"8px"}
 					left={0}
 					borderRadius={"24px"}
-					bg={"bg-highest"}
+					bg={"neutral"}
 					pointerEvents={"none"}
 					zIndex={1}
 					style={{ opacity: 0 }}

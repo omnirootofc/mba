@@ -171,7 +171,6 @@ const StaticListItem = ({ children, ...props }: ListItemProps) => {
 			bg="neutral"
 			p="12px"
 			align="center"
-			whileTap={{ scale: 0.98 }}
 			borderRadius="12px"
 			variants={itemVariants}
 			{...props}

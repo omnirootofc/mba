@@ -31,8 +31,8 @@ const themeConfig = defineConfig({
 				"bg-high": { value: "var(--uikit-colors-bg-high)" },
 				"bg-high-opacity": { value: "var(--uikit-colors-bg-high-opacity)" },
 
-				"bg-alt": { value: "var(--uikit-colors-bg-alt)" },
-				"bg-alt-text": { value: "var(--uikit-colors-bg-alt-text)" },
+				alt: { value: "var(--uikit-colors-alt)" },
+				"alt-text": { value: "var(--uikit-colors-alt-text)" },
 
 				primary: { value: "var(--uikit-colors-primary)" },
 				"primary-text": { value: "var(--uikit-colors-primary-text)" },
@@ -45,10 +45,6 @@ const themeConfig = defineConfig({
 				neutral: { value: "var(--uikit-colors-neutral)" },
 				"neutral-text": { value: "var(--uikit-colors-neutral-text)" },
 				"neutral-active": { value: "var(--uikit-colors-neutral-active)" },
-
-				"neutral-high": { value: "var(--uikit-colors-neutral-high)" },
-				"neutral-high-text": { value: "var(--uikit-colors-neutral-high-text)" },
-				"neutral-high-active": { value: "var(--uikit-colors-neutral-high-active)" },
 			},
 		},
 		// breakpoints,

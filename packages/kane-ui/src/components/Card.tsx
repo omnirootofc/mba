@@ -10,7 +10,7 @@ export const Card = (props: CardProps) => {
 			p={"12px"}
 			gap={"8px"}
 			borderRadius={"21px"}
-			bg={"bg-high"}
+			bg={"neutral"}
 			{...props}
 		/>
 	);

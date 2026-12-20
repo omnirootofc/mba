@@ -48,7 +48,7 @@ const getButtonStyles = (variant: ButtonVariant, palette: ButtonPalette): cui.Bu
 		case "ghost":
 			return {
 				color: "text",
-				bg: { base: "transparent", _hover: "bg-high" },
+				bg: { base: "transparent", _hover: "neutral-active" },
 			};
 	}
 };

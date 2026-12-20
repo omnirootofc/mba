@@ -15,7 +15,7 @@ export const Typo = ({ variant, size, weight, ...rest }: TypoProps) => {
 
 const getTextStyles = (variant?: TypoSize, size?: TypoSize, weight?: TypoWeight): cui.SpanProps => {
 	const sizes: Record<TypoSize, string> = {
-		title: "21px",
+		title: "20px",
 		headline: "17px",
 		text: "17px",
 		subtext: "15px",

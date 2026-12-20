@@ -28,9 +28,11 @@ export const Tooltip = ({
 				pos={"absolute"}
 				top={top}
 				left={left}
-				bg={"bg-high"}
-				p={"12px"}
-				borderRadius={"12px"}
+				bg={"bg"}
+				border={"2px solid {colors.border}"}
+				// backdropFilter={"blur(10px)"}s
+				p={"8px"}
+				borderRadius={"24px"}
 				zIndex={100000}
 				style={{
 					opacity: isHover ? 1 : 0,
