@@ -1,10 +1,11 @@
-import { IconCircle, IconHome, IconTorii } from "@tabler/icons-react";
+import { IconCalendar, IconCircle, IconHome, IconInbox, IconTorii } from "@tabler/icons-react";
 import { createRootRoute, createRoute, createRouter, type LinkProps } from "@tanstack/react-router";
 import { DisciplinePage } from "@/features/disciplines/pages/DisciplinePage.tsx";
 import { HabitPage } from "@/features/habits/pages/HabitPage.tsx";
+import { CalendarPage } from "@/pages/CalendarPage.tsx";
 import { DojoPage } from "@/pages/DojoPage";
 import { HomePage } from "@/pages/HomePage.tsx";
-import { TasksPage } from "@/pages/TasksPage.tsx";
+import { InboxPage } from "@/pages/InboxPage.tsx";
 import { RootLayout } from "@/root.tsx";
 
 const rootRoute = createRootRoute({
@@ -41,6 +42,16 @@ const DisciplineRoute = createRoute({
 	component: () => <DisciplinePage />,
 });
 
+const InboxRoute = createRoute({
+	path: "/inbox",
+	getParentRoute: () => rootRoute,
+	staticData: {
+		title: "inbox",
+		icon: <IconInbox />,
+	},
+	component: () => <InboxPage />,
+});
+
 const HabitRoute = createRoute({
 	path: "/habits/$habitId",
 	getParentRoute: () => rootRoute,
@@ -50,16 +61,24 @@ const HabitRoute = createRoute({
 	component: () => <HabitPage />,
 });
 
-const TasksRoute = createRoute({
-	path: "/tasks",
+const CalendarRoute = createRoute({
+	path: "/calendar",
 	getParentRoute: () => rootRoute,
 	staticData: {
-		title: "Tasks",
+		title: "Calendar",
+		icon: <IconCalendar />,
 	},
-	component: () => <TasksPage />,
+	component: () => <CalendarPage />,
 });
 
-const routeTree = rootRoute.addChildren([HomeRoute, DojoRoute, HabitRoute, DisciplineRoute, TasksRoute]);
+const routeTree = rootRoute.addChildren([
+	HomeRoute,
+	InboxRoute,
+	DojoRoute,
+	HabitRoute,
+	DisciplineRoute,
+	CalendarRoute,
+]);
 
 export type AllPaths = LinkProps["to"];
 export type AllParams = LinkProps["params"];

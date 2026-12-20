@@ -41,6 +41,7 @@ export const TaskCreateModal = () => {
 			onChange={taskCreateModal.set}
 			title="Create task"
 			onSubmit={form.handleSubmit}
+			negativeSlot={<Button onClick={() => taskCreateModal.close()}>Cancel</Button>}
 			positiveSlot={
 				<Button palette="primary" type="submit">
 					Create

@@ -27,7 +27,7 @@ export const DisciplinePage = () => {
 					</Flex>
 				}
 			/>
-			<TasksSection disciplineId={disciplineId} />
+			<TasksSection options={{ disciplineId }} />
 		</Fragment>
 	);
 };

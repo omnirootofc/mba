@@ -36,7 +36,12 @@ const DBAdapter = new DefaultDataAdapter({
 const disciplines = new Collection<Discipline>("disciplines", DBAdapter);
 const tasks = new Collection<Task>("tasks", DBAdapter);
 
+await disciplines.ready();
+await tasks.ready();
+
 export const db = {
 	disciplines,
 	tasks,
 };
+
+// indexedDB.deleteDatabase("KaizenDB")

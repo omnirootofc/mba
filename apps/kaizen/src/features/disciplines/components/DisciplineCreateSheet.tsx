@@ -24,13 +24,9 @@ export const DisciplineCreateSheet = () => {
 			isOpen={disciplineCreateModal.isOpen}
 			onChange={disciplineCreateModal.set}
 			title="Create Discipline"
-			negativeSlot={
-				<Button w={"100%"} onClick={() => disciplineCreateModal.close()}>
-					Cancel
-				</Button>
-			}
+			negativeSlot={<Button onClick={() => disciplineCreateModal.close()}>Cancel</Button>}
 			positiveSlot={
-				<Button w={"100%"} palette="primary" type="submit">
+				<Button palette="primary" type="submit">
 					Create
 				</Button>
 			}
@@ -39,7 +35,15 @@ export const DisciplineCreateSheet = () => {
 			<Flex align={"center"} gap={"4px"}>
 				<form.Field name="icon">
 					{({ state, handleChange, handleBlur }) => {
-						return <IconPicker size="lg" value={state.value} onChange={handleChange} onBlur={handleBlur} />;
+						return (
+							<IconPicker
+								position="top"
+								size="lg"
+								value={state.value}
+								onChange={handleChange}
+								onBlur={handleBlur}
+							/>
+						);
 					}}
 				</form.Field>
 				<form.Field name="name">

@@ -7,7 +7,7 @@ export const useDisciplinesList = () => {
 	return useQuery<Discipline[]>({
 		queryKey: ["list", "discipline"],
 		queryFn: async () => {
-			return db.disciplines.find().fetch();
+			return await db.disciplines.find().fetch();
 		},
 	});
 };

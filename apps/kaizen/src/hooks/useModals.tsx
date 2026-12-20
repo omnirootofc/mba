@@ -7,7 +7,8 @@ interface UseModals {
 		create: { system_id: string };
 	};
 	tasks: {
-		create: { disciplineId?: Discipline["id"] };
+		view: { taskId: string };
+		create: { disciplineId: Discipline["id"] | null | undefined };
 	};
 }
 
@@ -27,6 +28,7 @@ export const useModals = createModalsSystem({
 		create: null,
 	},
 	tasks: {
+		view: null as any as UseModals["tasks"]["view"],
 		create: null as any as UseModals["tasks"]["create"],
 	},
 	habits: {

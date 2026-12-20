@@ -10,6 +10,7 @@ export interface DisciplineItemProps {
 
 export const DisciplineItem = ({ discipline }: DisciplineItemProps) => {
 	const { data: tasks } = useTasksList({ disciplineId: discipline.id });
+
 	return (
 		<List.Item asChild>
 			<SplitRow.Root asChild>

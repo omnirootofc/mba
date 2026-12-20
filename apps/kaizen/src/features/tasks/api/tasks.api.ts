@@ -5,41 +5,45 @@ import { client } from "@/api/api.ts";
 import { type Discipline, db, type Task, type TaskCreate, type TaskUpdate } from "@/api/db.ts";
 
 export interface UseTasksListOptions {
-	disciplineId?: Discipline["id"];
+	disciplineId?: Discipline["id"] | null;
 	// isCompleted?: boolean;
 }
 
 export const useTasksList = (options: UseTasksListOptions = {}) => {
 	return useQuery<Task[]>({
-		queryKey: ["tasks", "list"],
+		queryKey: ["tasks", "list", options],
 		queryFn: async () => {
 			const selector: Selector<Task> = {};
 
 			if (options.disciplineId !== undefined) {
-				selector["disciplineId"] = options.disciplineId;
+				if (options.disciplineId === null) {
+					selector["disciplineId"] = { $exists: false };
+				} else {
+					selector["disciplineId"] = options.disciplineId;
+				}
 			}
 
 			return db.tasks.find(selector).fetch();
 		},
 	});
 };
-// export const useTasksList = createQuery<UseTasksListOptions, Task[]>()({
-// 	name: "tasks",
-// 	queryKey: (params) => ["list", params],
-// 	queryFn: async ({ isCompleted }) => {
-// 		let collection = await db.tasks.orderBy("order");
 
-// 		if (isCompleted !== undefined) {
-// 			collection = collection.filter((d) => d.completed === isCompleted);
-// 		}
+export interface UseTaskOneOptions {
+	taskId?: Task["id"];
+}
 
-// 		return collection.toArray();
-// 	},
-// });
+export const useTaskOne = (options: UseTaskOneOptions = {}) => {
+	return useQuery<Task | undefined>({
+		queryKey: ["tasks", "one", options],
+		queryFn: async () => {
+			const selector: Selector<Task> = {};
 
-// export interface UseTaskCreateOptions {
-// 	task: TaskCreate;
-// }
+			selector["id"] = options.taskId;
+
+			return db.tasks.findOne(selector);
+		},
+	});
+};
 
 export const useTaskCreate = () => {
 	return useMutation<Task, null, TaskCreate>({
@@ -64,6 +68,7 @@ export const useTaskUpdate = () => {
 		},
 		onSuccess: () => {
 			client.invalidateQueries({ queryKey: ["tasks", "list"] });
+			client.invalidateQueries({ queryKey: ["tasks", "one"] });
 		},
 	});
 };

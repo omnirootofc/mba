@@ -10,16 +10,21 @@ interface TasksSectionProps {
 	options?: UseTasksListOptions;
 }
 
-export const TasksSection = ({ disciplineId }: TasksSectionProps) => {
+export const TasksSection = ({ options }: TasksSectionProps) => {
 	const tasksCreateModal = useModals("tasks", "create");
-	const { data } = useTasksList({ disciplineId });
+
+	const { data } = useTasksList(options);
 
 	return (
 		<Section2
 			title="Tasks"
 			actionsSlot={
 				<>
-					<IconButton shape="pill" palette="primary" onClick={() => tasksCreateModal.open({ disciplineId })}>
+					<IconButton
+						shape="pill"
+						palette="primary"
+						onClick={() => tasksCreateModal.open({ disciplineId: options?.disciplineId })}
+					>
 						<IconPlus />
 					</IconButton>
 				</>
