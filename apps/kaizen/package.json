@@ -27,7 +27,9 @@
     "uuid": "catalog:",
     "zustand": "catalog:",
     "motion": "catalog:",
-    "dayjs": "catalog:"
+    "dayjs": "catalog:",
+    "@signaldb/core": "catalog:",
+    "@phosphor-icons/react": "catalog:"
   },
   "devDependencies": {
     "@babel/core": "^7.29.13",

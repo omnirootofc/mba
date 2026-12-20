@@ -24,6 +24,10 @@
       "@emotion/react": "^11.14.0",
       "@mantine/core": "^9.9.1",
       "@mantine/hooks": "^9.9.1",
+      "@phosphor-icons/react": "^2.1.10",
+      "@signaldb/core": "^2.1.1",
+      "@signaldb/indexeddb": "^2.0.1",
+      "@signaldb/maverickjs": "^2.0.0",
       "@tabler/icons-react": "^3.50.0",
       "@tanstack/react-form": "^1.33.6",
       "@tanstack/react-query": "^5.108.4",
@@ -54,9 +58,7 @@
     }
   },
   "dependencies": {
-    "@tanstack/react-router": "catalog:"
-  },
-  "devDependencies": {
-    "vite-bundle-analyzer": "^1.3.9"
+    "@signaldb/indexeddb": "catalog:",
+    "@signaldb/maverickjs": "catalog:"
   }
 }
