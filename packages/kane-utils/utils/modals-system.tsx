@@ -4,7 +4,7 @@ type DrawerConfig = Record<string, Record<string, unknown>>;
 
 type DrawerItem<P> = {
 	isOpen: boolean;
-	payload: P;
+	payload?: P;
 };
 
 type DrawersState<C extends DrawerConfig> = {
