@@ -41,14 +41,14 @@ export const WeekPanel = () => {
 		<Card>
 			<Section.Root>
 				<Section.Header>
-					<Section.HeaderLeft>
+					<Section.Left>
 						<Typo variant="headline">Day</Typo>
-					</Section.HeaderLeft>
-					<Section.HeaderRight>
+					</Section.Left>
+					<Section.Right>
 						<IconButton onClick={() => globalDateSelectModal.open()}>
 							<IconCalendar />
 						</IconButton>
-					</Section.HeaderRight>
+					</Section.Right>
 				</Section.Header>
 				<Section.Content>
 					<Flex w="100%" justify="space-between" gap="4px">
@@ -65,7 +65,7 @@ export const WeekPanel = () => {
 									p="8px 2px"
 									color={isSelected ? "primary-text" : "subtext"}
 									bg={isSelected ? "primary" : "neutral"}
-									_hover={{bg: isSelected ? "primary-active" : "neutral-active"}}
+									_hover={{ bg: isSelected ? "primary-active" : "neutral-active" }}
 									borderRadius={"15px"}
 									justify={"center"}
 									align={"center"}

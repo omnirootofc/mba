@@ -14,14 +14,14 @@ export const HabitsSection = (options: HabitsSectionProps) => {
 		<Card>
 			<Section.Root>
 				<Section.Header>
-					<Section.HeaderLeft>
+					<Section.Left>
 						<Typo variant="headline">Habits</Typo>
-					</Section.HeaderLeft>
-					<Section.HeaderRight>
+					</Section.Left>
+					<Section.Right>
 						<IconButton onClick={() => habitCreateModal.open({ system_id: options.system_id || "" })}>
 							<IconPlus />
 						</IconButton>
-					</Section.HeaderRight>
+					</Section.Right>
 				</Section.Header>
 				<Section.Content>
 					<List.Root>

@@ -1,4 +1,4 @@
-import { Checkbox, SplitRow, Typo } from "@kane-ui/react";
+import { Checkbox, List, SplitRow, Typo } from "@kane-ui/react";
 import type { Task } from "@/api/db.ts";
 import { useTaskUpdate } from "@/features/tasks/api/tasks.api.ts";
 
@@ -7,22 +7,24 @@ interface TaskItemProps {
 }
 
 export const TaskItem = ({ task, ...rest }: TaskItemProps) => {
-	const { taskMutate: updateTask } = useTaskUpdate();
+	const { mutate: updateTask } = useTaskUpdate();
 
 	const onTaskToggle = (completed: boolean) => {
 		console.log({ completed });
 
-		updateTask({ taskId: task.id, task: { completed: completed } });
+		updateTask({ id: task.id, completed });
 	};
 
 	return (
-		<SplitRow.Root {...rest}>
-			<SplitRow.Item>
-				<Typo>{task.title}</Typo>
-			</SplitRow.Item>
-			<SplitRow.Item>
-				<Checkbox value={task.completed} onChange={onTaskToggle} />
-			</SplitRow.Item>
-		</SplitRow.Root>
+		<List.Item asChild>
+			<SplitRow.Root>
+				<SplitRow.Item>
+					<Typo variant="headline">{task.name}</Typo>
+				</SplitRow.Item>
+				<SplitRow.Item>
+					<Checkbox value={task.completed} onChange={onTaskToggle} />
+				</SplitRow.Item>
+			</SplitRow.Root>
+		</List.Item>
 	);
 };

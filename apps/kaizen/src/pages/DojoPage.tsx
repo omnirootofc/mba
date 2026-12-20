@@ -1,15 +1,16 @@
 import { Fab } from "@kane-ui/react";
 import { IconPlus } from "@tabler/icons-react";
 import { Fragment } from "react";
-import { SystemsSection } from "@/features/systems/components/SystemsSection.tsx";
+import { DisciplinesSection } from "@/features/disciplines/components/DisciplinesSection.tsx";
+// import { SystemsSection } from "@/features/systems/components/SystemsSection.tsx";
 import { useModals } from "@/hooks/useModals.tsx";
 
-export const ManagePage = () => {
+export const DojoPage = () => {
 	const { open } = useModals("manage", "main");
 
 	return (
 		<Fragment>
-			<SystemsSection />
+			<DisciplinesSection />
 
 			<Fab.Root>
 				<Fab.Item palette="primary" onClick={() => open()}>

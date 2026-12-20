@@ -1,6 +1,6 @@
 import { SplitRow } from "@kane-ui/react";
 import { Link } from "@tanstack/react-router";
-import type { System } from "@/api/db.ts";
+import type { System } from "@/api/dbold";
 
 interface SystemItemProps {
 	system: System;

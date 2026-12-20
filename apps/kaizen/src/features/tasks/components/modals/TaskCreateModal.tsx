@@ -1,19 +1,30 @@
-import { Button, Input, Sheet } from "@kane-ui/react";
+import { Button, Input2, Sheet } from "@kane-ui/react";
 import { useForm } from "@tanstack/react-form";
 import type { TaskCreate } from "@/api/db.ts";
+import { useDisciplineOne } from "@/features/disciplines/api/disciplines.api.ts";
+import { DisciplineBadge } from "@/features/disciplines/components/DisciplineBadge.tsx";
 import { useTaskCreate } from "@/features/tasks/api/tasks.api.ts";
 import { useModals } from "@/hooks/useModals.tsx";
 
 export const TaskCreateModal = () => {
 	const taskCreateModal = useModals("tasks", "create");
+	const { data: discipline } = useDisciplineOne(
+		{ disciplineId: taskCreateModal.payload?.disciplineId! },
+		{ enabled: !!taskCreateModal.payload?.disciplineId },
+	);
 
-	const { taskMutate: createTask } = useTaskCreate();
+	const { mutate: createTask } = useTaskCreate();
 
 	const form = useForm({
-		defaultValues: { title: "", completed: false, status: "active" } as TaskCreate,
+		defaultValues: {
+			name: "",
+			completed: false,
+			status: "active",
+			disciplineId: discipline?.id,
+		} as TaskCreate,
 		onSubmit: ({ value }) => {
 			createTask(
-				{ task: value },
+				{ ...value },
 				{
 					onSuccess: () => {
 						form.reset();
@@ -36,13 +47,14 @@ export const TaskCreateModal = () => {
 				</Button>
 			}
 		>
-			<form.Field name="title">
+			<form.Field name="name">
 				{({ state, handleChange, handleBlur }) => {
 					return (
-						<Input value={state.value} onChange={(e) => handleChange(e.target.value)} onBlur={handleBlur} />
+						<Input2 placeholder="Name" value={state.value} onChange={handleChange} onBlur={handleBlur} />
 					);
 				}}
 			</form.Field>
+			{discipline && <DisciplineBadge discipline={discipline} />}
 		</Sheet>
 	);
 };

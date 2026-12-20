@@ -12,15 +12,15 @@ export const SystemsSection = (_options: SystemsSectionProps) => {
 		<Card>
 			<Section.Root>
 				<Section.Header>
-					<Section.HeaderLeft direction={"column"} gap={"0px"}>
+					<Section.Left direction={"column"} gap={"0px"}>
 						<Typo variant="headline">Systems</Typo>
 						<Typo variant="subtext">Organize your routine, metrics, etc.</Typo>
-					</Section.HeaderLeft>
-					<Section.HeaderRight>
+					</Section.Left>
+					<Section.Right>
 						<IconButton onClick={() => systemsCreateModal.open()}>
 							<IconPlus />
 						</IconButton>
-					</Section.HeaderRight>
+					</Section.Right>
 				</Section.Header>
 				<Section.Content>
 					<SystemList />

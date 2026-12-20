@@ -1,69 +1,111 @@
-import { createMutation, createQuery } from "@kane-ui/utils";
+import { createMutation } from "@kane-ui/utils";
+import type { Selector } from "@signaldb/core";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { v7 } from "uuid";
 import { client } from "@/api/api.ts";
-import { db, type Task, type TaskCreate, type TaskUpdate } from "@/api/db.ts";
+import { type Discipline, db, type Task, type TaskCreate, type TaskUpdate } from "@/api/db.ts";
 import { consts } from "@/consts/global.consts.ts";
 
 export interface UseTasksListOptions {
-	isCompleted?: boolean;
+	disciplineId?: Discipline["id"];
+	// isCompleted?: boolean;
 }
 
-export const useTasksList = createQuery<UseTasksListOptions, Task[]>()({
-	name: "tasks",
-	queryKey: (params) => ["list", params],
-	queryFn: async ({ isCompleted }) => {
-		let collection = await db.tasks.orderBy("order");
+export const useTasksList = (options: UseTasksListOptions = {}) => {
+	return useQuery<Task[]>({
+		queryKey: ["tasks", "list"],
+		queryFn: async () => {
+			const selector: Selector<Task> = {};
 
-		if (isCompleted !== undefined) {
-			collection = collection.filter((d) => d.completed === isCompleted);
-		}
+			if (options.disciplineId !== undefined) {
+				selector["disciplineId"] = options.disciplineId;
+			}
 
-		return collection.toArray();
-	},
-});
+			return db.tasks.find(selector).fetch();
+		},
+	});
+};
+// export const useTasksList = createQuery<UseTasksListOptions, Task[]>()({
+// 	name: "tasks",
+// 	queryKey: (params) => ["list", params],
+// 	queryFn: async ({ isCompleted }) => {
+// 		let collection = await db.tasks.orderBy("order");
 
-export interface UseTaskCreateOptions {
-	task: TaskCreate;
-}
+// 		if (isCompleted !== undefined) {
+// 			collection = collection.filter((d) => d.completed === isCompleted);
+// 		}
 
-export const useTaskCreate = createMutation<UseTaskCreateOptions, Task>()({
-	name: "task",
-	mutationKey: ["create"],
-	mutationFn: async ({ task }) => {
-		const firstTask = await db.tasks.orderBy("order").first();
+// 		return collection.toArray();
+// 	},
+// });
 
-		const nextOrder = firstTask ? firstTask.order - consts.orderStep : consts.orderStep;
+// export interface UseTaskCreateOptions {
+// 	task: TaskCreate;
+// }
 
-		const newTask: Task = {
-			id: v7(),
-			order: nextOrder,
-			...task,
-		};
-		await db.tasks.add(newTask);
-		return newTask;
-	},
-	onSuccess: () => {
-		client.invalidateQueries({ queryKey: ["get", "tasks"] });
-	},
-});
+export const useTaskCreate = () => {
+	return useMutation<Task, null, TaskCreate>({
+		mutationFn: async (data) => {
+			const newTask: Task = {
+				id: v7(),
+				...data,
+			};
+			db.tasks.insert(newTask);
+			return newTask;
+		},
+		onSuccess: () => {
+			client.invalidateQueries({ queryKey: ["tasks", "list"] });
+		},
+	});
+};
 
-export interface UseTaskUpdateOptions {
-	taskId: Task["id"];
-	task: TaskUpdate;
-}
+export const useTaskUpdate = () => {
+	return useMutation<any, null, TaskUpdate>({
+		mutationFn: async (data) => {
+			db.tasks.updateOne({ id: data.id }, { $set: { ...data } });
+		},
+		onSuccess: () => {
+			client.invalidateQueries({ queryKey: ["tasks", "list"] });
+		},
+	});
+};
 
-export const useTaskUpdate = createMutation<UseTaskUpdateOptions, any>()({
-	name: "task",
-	mutationKey: ["update"],
-	mutationFn: async ({ taskId, task }) => {
-		await db.tasks.update(taskId, task);
-		return;
-	},
-	onSuccess: () => {
-		client.invalidateQueries({ queryKey: ["get", "tasks"] });
-		client.invalidateQueries({ queryKey: ["get", "task"] });
-	},
-});
+// export const useTaskCreate = createMutation<UseTaskCreateOptions, Task>()({
+// 	name: "task",
+// 	mutationKey: ["create"],
+// 	mutationFn: async ({ task }) => {
+// 		const firstTask = await db.tasks.orderBy("order").first();
+
+// 		const nextOrder = firstTask ? firstTask.order - consts.orderStep : consts.orderStep;
+
+// 		const newTask: Task = {
+// 			id: v7(),
+// 			order: nextOrder,
+// 			...task,
+// 		};
+// 		await db.tasks.add(newTask);
+// 		return newTask;
+// 	},
+//
+// });
+
+// export interface UseTaskUpdateOptions {
+// 	taskId: Task["id"];
+// 	task: TaskUpdate;
+// }
+
+// export const useTaskUpdate = createMutation<UseTaskUpdateOptions, any>()({
+// 	name: "task",
+// 	mutationKey: ["update"],
+// 	mutationFn: async ({ taskId, task }) => {
+// 		await db.tasks.update(taskId, task);
+// 		return;
+// 	},
+// 	onSuccess: () => {
+// 		client.invalidateQueries({ queryKey: ["get", "tasks"] });
+// 		client.invalidateQueries({ queryKey: ["get", "task"] });
+// 	},
+// });
 
 export interface UseTaskReorderOptions {
 	id: string;

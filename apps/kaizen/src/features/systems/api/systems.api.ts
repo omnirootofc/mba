@@ -1,7 +1,7 @@
 import { createMutation, createQuery } from "@kane-ui/utils";
 import { v7 } from "uuid";
 import { client } from "@/api/api.ts";
-import { db, type System, type SystemCreate } from "@/api/db.ts";
+import { db, type System, type SystemCreate } from "@/api/dbold";
 
 export const useSystems = createQuery<any, System[]>()({
 	name: "systems",

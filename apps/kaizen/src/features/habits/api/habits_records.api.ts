@@ -1,7 +1,7 @@
 import { createMutation, createQuery } from "@kane-ui/utils";
 import { v7 } from "uuid";
 import { client } from "@/api/api.ts";
-import { db, type HabitRecord, type HabitRecordCreate } from "@/api/db.ts";
+import { db, type HabitRecord, type HabitRecordCreate } from "@/api/dbold";
 
 interface UseHabitRecordsOptions {
 	habit_id?: string;

@@ -52,7 +52,7 @@ export const ActivityCalendar = ({
 	return (
 		<VStack gap={"16px"} align={"stretch"} bg={"bg"} color={"text"} p={"16px"} borderRadius={"20px"}>
 			<HStack w={"100%"} justify={"center"} align={"center"} gap={"8px"}>
-				<HStack gap={"4px"} bg={"bg-high"} borderRadius={"12px"}>
+				<HStack gap={"4px"} bg={"neutral"} borderRadius={"12px"}>
 					<IconButton
 						aria-label="Previous month"
 						variant={"ghost"}

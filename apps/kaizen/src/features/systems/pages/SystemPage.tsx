@@ -7,7 +7,8 @@ import { HabitItem } from "@/features/habits/components/HabitItem.tsx";
 import { useSystem, useSystemRemove } from "@/features/systems/api/systems.api.ts";
 import { useModals } from "@/hooks/useModals.tsx";
 
-const route = getRouteApi("/systems/$systemId");
+// @ts-expect-error
+const route = getRouteApi("/do/$systemId");
 
 export const SystemPage = () => {
 	const { systemId } = route.useParams();
@@ -24,7 +25,7 @@ export const SystemPage = () => {
 			{ id: system.id },
 			{
 				onSuccess: () => {
-					navigate({ to: "/manage" });
+					navigate({ to: "/dojo" });
 				},
 			},
 		);
@@ -35,17 +36,17 @@ export const SystemPage = () => {
 			<Card align={"center"}>
 				<Section.Root>
 					<Section.Header>
-						<Section.HeaderLeft>
+						<Section.Left>
 							<Typo variant="title">{system?.title}</Typo>
-						</Section.HeaderLeft>
-						<Section.HeaderRight>
+						</Section.Left>
+						<Section.Right>
 							<IconButton onClick={onRemoveSystemClick}>
 								<IconTrash />
 							</IconButton>
 							<IconButton>
 								<IconEdit />
 							</IconButton>
-						</Section.HeaderRight>
+						</Section.Right>
 					</Section.Header>
 					{/* <Section.Content></Section.Content> */}
 				</Section.Root>
@@ -54,14 +55,14 @@ export const SystemPage = () => {
 			<Card>
 				<Section.Root>
 					<Section.Header>
-						<Section.HeaderLeft>
+						<Section.Left>
 							<Typo variant="headline">Habits</Typo>
-						</Section.HeaderLeft>
-						<Section.HeaderRight>
+						</Section.Left>
+						<Section.Right>
 							<IconButton onClick={() => habitCreateModal.open({ system_id: systemId })}>
 								<IconPlus />
 							</IconButton>
-						</Section.HeaderRight>
+						</Section.Right>
 					</Section.Header>
 					<Section.Content>
 						<List.Root>

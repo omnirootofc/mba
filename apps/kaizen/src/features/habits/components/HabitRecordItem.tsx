@@ -1,7 +1,7 @@
 import { IconButton, type IconButtonProps, Typo } from "@kane-ui/react";
 import dayjs from "dayjs";
 import { type MouseEvent, useEffect, useState } from "react";
-import type { HabitRecord } from "@/api/db.ts";
+import type { HabitRecord } from "@/api/dbold";
 import { useHabitRecordCreate, useHabitRecordUpdate } from "@/features/habits/api/habits_records.api.ts";
 import { useGlobalStore } from "@/stores/global.store.ts";
 
@@ -40,8 +40,6 @@ export const HabitRecordItem: React.FC<Props> = ({ record, ...rest }) => {
 		// UPDATE RECORD
 
 		habitRecordUpdate({ id: record.id, data: { value: record.value === 1 ? 0 : 1 } });
-
-
 	};
 
 	return (
@@ -51,9 +49,9 @@ export const HabitRecordItem: React.FC<Props> = ({ record, ...rest }) => {
 			// minHeight="50px"
 			// key={record.id}
 			color={isCompleted ? "primary-text" : isSelected ? "text" : "subtext"}
-			bg={isCompleted ? "primary" : isSelected ? "neutral-high" : "transparent"}
+			bg={isCompleted ? "primary" : isSelected ? "neutral" : "transparent"}
 			_hover={{
-				bg: isCompleted ? "primary-active" : isSelected ? "neutral-active" : "neutral-high",
+				bg: isCompleted ? "primary-active" : isSelected ? "neutral-active" : "neutral",
 			}}
 			justifyContent={"center"}
 			alignItems={"center"}

@@ -1,33 +1,48 @@
-import { Card, IconButton, Section, Typo } from "@kane-ui/react";
+import { IconButton, Section2 } from "@kane-ui/react";
 import { IconPlus } from "@tabler/icons-react";
-import type { UseTasksListOptions } from "@/features/tasks/api/tasks.api.ts";
-import { TasksList } from "@/features/tasks/components/TasksList.tsx";
+import type { Discipline } from "@/api/db.ts";
+import { type UseTasksListOptions, useTasksList } from "@/features/tasks/api/tasks.api.ts";
+import { TaskItem } from "@/features/tasks/components/TaskItem.tsx";
 import { useModals } from "@/hooks/useModals.tsx";
 
 interface TasksSectionProps {
+	disciplineId?: Discipline["id"];
 	options?: UseTasksListOptions;
 }
 
-export const TasksSection = ({ options }: TasksSectionProps) => {
+export const TasksSection = ({ disciplineId, options }: TasksSectionProps) => {
 	const tasksCreateModal = useModals("tasks", "create");
+	const { data } = useTasksList({ disciplineId });
 
 	return (
-		<Card>
-			<Section.Root>
-				<Section.Header>
-					<Section.HeaderLeft direction={"column"} gap={"0px"}>
-						<Typo variant="headline">Tasks</Typo>
-					</Section.HeaderLeft>
-					<Section.HeaderRight>
-						<IconButton onClick={() => tasksCreateModal.open()}>
-							<IconPlus />
-						</IconButton>
-					</Section.HeaderRight>
-				</Section.Header>
-				<Section.Content>
-					<TasksList options={options} />
-				</Section.Content>
-			</Section.Root>
-		</Card>
+		<Section2
+			title="Tasks"
+			actionsSlot={
+				<>
+					<IconButton shape="pill" palette="primary" onClick={() => tasksCreateModal.open({ disciplineId })}>
+						<IconPlus />
+					</IconButton>
+				</>
+			}
+		>
+			{data?.map((task) => {
+				return <TaskItem key={task.id} task={task} />;
+			})}
+		</Section2>
+		// <Card>
+		// 	<Section.Root>
+		// 		<Section.Header>
+		// 			<Section.Left direction={"column"} gap={"0px"}>
+		// 				<Typo variant="headline">Tasks</Typo>
+		// 			</Section.Left>
+		// 			<Section.Right>
+
+		// 			</Section.Right>
+		// 		</Section.Header>
+		// 		<Section.Content>
+		// 			<TasksList options={options} />
+		// 		</Section.Content>
+		// 	</Section.Root>
+		// </Card>
 	);
 };

@@ -2,7 +2,7 @@
 // import type { HabitEntries } from "~/server/schema/habit.schema.ts";
 
 import dayjs from "dayjs";
-import type { HabitRecord } from "@/api/db.ts";
+import type { HabitRecord } from "@/api/dbold";
 import { ddate } from "@/utils/ddate.ts";
 import { generateUniqueId } from "@/utils/generateRandomId.tsx";
 

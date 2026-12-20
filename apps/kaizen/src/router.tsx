@@ -1,43 +1,47 @@
+import { IconCircle, IconHome, IconTorii } from "@tabler/icons-react";
 import { createRootRoute, createRoute, createRouter, type LinkProps } from "@tanstack/react-router";
+import { DisciplinePage } from "@/features/disciplines/pages/DisciplinePage.tsx";
 import { HabitPage } from "@/features/habits/pages/HabitPage.tsx";
-import { SystemPage } from "@/features/systems/pages/SystemPage.tsx";
+import { DojoPage } from "@/pages/DojoPage";
 import { HomePage } from "@/pages/HomePage.tsx";
-import { ManagePage } from "@/pages/ManagePage.tsx";
 import { TasksPage } from "@/pages/TasksPage.tsx";
 import { RootLayout } from "@/root.tsx";
 
-export const rootRoute = createRootRoute({
+const rootRoute = createRootRoute({
 	component: () => <RootLayout />,
 });
 
-export const HomeRoute = createRoute({
+const HomeRoute = createRoute({
 	path: "/",
 	getParentRoute: () => rootRoute,
 	staticData: {
 		title: "Home",
+		icon: <IconHome />,
 	},
 	component: () => <HomePage />,
 });
 
-export const ManageRoute = createRoute({
-	path: "/manage",
+const DojoRoute = createRoute({
+	path: "/dojo",
 	getParentRoute: () => rootRoute,
 	staticData: {
-		title: "Manage",
+		title: "Dojo",
+		icon: <IconTorii />,
 	},
-	component: () => <ManagePage />,
+	component: () => <DojoPage />,
 });
 
-export const SystemRoute = createRoute({
-	path: "/systems/$systemId",
+const DisciplineRoute = createRoute({
+	path: "/discipline/$disciplineId",
 	getParentRoute: () => rootRoute,
 	staticData: {
-		title: "System",
+		title: "Discipline",
+		icon: <IconCircle />,
 	},
-	component: () => <SystemPage />,
+	component: () => <DisciplinePage />,
 });
 
-export const HabitRoute = createRoute({
+const HabitRoute = createRoute({
 	path: "/habits/$habitId",
 	getParentRoute: () => rootRoute,
 	staticData: {
@@ -46,7 +50,7 @@ export const HabitRoute = createRoute({
 	component: () => <HabitPage />,
 });
 
-export const TasksRoute = createRoute({
+const TasksRoute = createRoute({
 	path: "/tasks",
 	getParentRoute: () => rootRoute,
 	staticData: {
@@ -55,7 +59,7 @@ export const TasksRoute = createRoute({
 	component: () => <TasksPage />,
 });
 
-const routeTree = rootRoute.addChildren([HomeRoute, ManageRoute, SystemRoute, HabitRoute, TasksRoute]);
+const routeTree = rootRoute.addChildren([HomeRoute, DojoRoute, HabitRoute, DisciplineRoute, TasksRoute]);
 
 export type AllPaths = LinkProps["to"];
 export type AllParams = LinkProps["params"];

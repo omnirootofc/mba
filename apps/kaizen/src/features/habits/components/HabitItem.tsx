@@ -1,6 +1,6 @@
 import { Badge, List, SplitRow, Typo } from "@kane-ui/react";
 import { Link } from "@tanstack/react-router";
-import type { Habit } from "@/api/db.ts";
+import type { Habit } from "@/api/dbold";
 import { useHabitRecords } from "@/features/habits/api/habits_records.api.ts";
 import { HabitRecordItem } from "@/features/habits/components/HabitRecordItem.tsx";
 import { useSystem } from "@/features/systems/api/systems.api.ts";
@@ -28,7 +28,7 @@ export const HabitItem = ({ habit }: HabitItemProps) => {
 						<Typo>{habit.title}</Typo>
 						{system && (
 							// <SystemItem system={system} />
-							<Badge bg={{ base: "neutral-high", _hover: "neutral-high-active" }} asChild>
+							<Badge asChild>
 								<Link to="/systems/$systemId" params={{ systemId: system.id }}>
 									{system?.title}
 								</Link>
