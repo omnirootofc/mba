@@ -1,8 +1,12 @@
+import { Button } from "@kane-ui/react";
 import { Fragment } from "react";
 
 export const HomePage = () => {
 	return (
 		<Fragment>
+			<Button palette="primary" onClick={() => indexedDB.deleteDatabase("KaizenDB")}>
+				Delete KaizenDB
+			</Button>
 			{/* <LazyIcon name="Avocado" weight="duotone" size={42} /> */}
 			{/* <Flex>
 				<form
