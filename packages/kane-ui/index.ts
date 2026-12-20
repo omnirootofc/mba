@@ -20,6 +20,7 @@ export {
 	Box,
 	type BoxProps,
 	CloseButton,
+	createListCollection,
 	createTreeCollection,
 	Drawer,
 	FileUpload,
@@ -59,6 +60,7 @@ export * from "./src/components/Modal/Modal.tsx";
 export * from "./src/components/Modal/ModalsProvider.tsx";
 export * from "./src/components/Section.tsx";
 export * from "./src/components/Section2.tsx";
+export * from "./src/components/Select.tsx";
 export * from "./src/components/Sheet/Sheet.tsx";
 export * from "./src/components/SplitRow.tsx";
 export * from "./src/components/Tooltip.tsx";

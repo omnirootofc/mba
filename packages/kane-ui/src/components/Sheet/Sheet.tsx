@@ -263,12 +263,10 @@ export const Sheet = ({
 						{children}
 					</Flex>
 
-					{(negativeSlot || positiveSlot) && (
-						<Flex gap={"8px"} className={styles.footer} justify="space-between" mt="auto" w="100%">
-							{negativeSlot}
-							{positiveSlot}
-						</Flex>
-					)}
+					<Flex w="100%" gap={"8px"} justify="space-between" mt="auto">
+						{negativeSlot}
+						{positiveSlot}
+					</Flex>
 				</Flex>
 			</form>
 		</Flex>,

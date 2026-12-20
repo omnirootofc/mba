@@ -1,5 +1,6 @@
 import { Flex } from "@chakra-ui/react";
 import { PaperclipIcon } from "@phosphor-icons/react";
+import { AnimatePresence } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { iconNames } from "../assets/icons";
 import { IconButton } from "./IconButton";
@@ -8,6 +9,7 @@ import { IconPreview } from "./IconPreview";
 type IconPickerProps = {
 	size?: "sm" | "md" | "lg";
 	value: string | null;
+	position?: "bottom" | "top";
 	onChange: (name: string) => void;
 	onBlur: () => void;
 };
@@ -17,7 +19,7 @@ const ROW_HEIGHT = 48;
 const VIEWPORT_HEIGHT = 360;
 const OVERSCAN = 3;
 
-export function IconPicker({ value, onChange, onBlur, size = "md" }: IconPickerProps) {
+export function IconPicker({ value, onChange, onBlur, size = "md", position = "bottom" }: IconPickerProps) {
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
 	const [scrollTop, setScrollTop] = useState(0);
@@ -76,74 +78,80 @@ export function IconPicker({ value, onChange, onBlur, size = "md" }: IconPickerP
 				{value ? <IconPreview name={value} size={18} /> : <PaperclipIcon />}
 			</IconButton>
 
-			{open && (
-				<Flex
-					position="absolute"
-					direction="column"
-					gap={8}
-					top="calc(100% + 6px)"
-					left={0}
-					zIndex={50}
-					width={360}
-					padding="12px"
-					border="2px solid {colors.border}"
-					borderRadius="24px"
-					bg="bg"
-					onBlur={onBlur}
-				>
+			<AnimatePresence>
+				{
 					<Flex
-						w="100%"
-						color="text"
-						_placeholder={{ color: "subtext" }}
-						p="12px 8px"
-						borderRadius="12px"
-						_focus={{ outline: "2px solid {colors.border}" }}
-						bg="neutral"
-						asChild
+						position="absolute"
+						direction="column"
+						gap={8}
+						top={position === "top" ? "unset" : "calc(100% + 6px)"}
+						bottom={position === "top" ? "calc(100% + 6px)" : "unset"}
+						left={0}
+						zIndex={50}
+						width={360}
+						padding="12px"
+						border="2px solid {colors.border}"
+						borderRadius="24px"
+						bg="bg"
+						onBlur={onBlur}
+						opacity={open ? "1" : "0"}
+						visibility={open ? "visible" : "hidden"}
+						transition={"opacity 150ms, visibility 150ms"}
 					>
-						<input
-							type="search"
-							value={query}
-							onChange={(e) => {
-								setQuery(e.target.value);
-								setScrollTop(0);
-							}}
-							placeholder="Поиск иконки..."
-						/>
-					</Flex>
+						<Flex
+							w="100%"
+							color="text"
+							_placeholder={{ color: "subtext" }}
+							p="12px 8px"
+							borderRadius="12px"
+							_focus={{ outline: "2px solid {colors.border}" }}
+							bg="neutral"
+							asChild
+						>
+							<input
+								type="search"
+								value={query}
+								onChange={(e) => {
+									setQuery(e.target.value);
+									setScrollTop(0);
+								}}
+								placeholder="Поиск иконки..."
+							/>
+						</Flex>
 
-					<Flex
-						w="100%"
-						h={VIEWPORT_HEIGHT}
-						overflowY="auto"
-						position="relative"
-						gap={"8px"}
-						onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
-					>
-						<Flex w="100%" position="relative" gap={"8px"} style={{ height: totalRows * ROW_HEIGHT }}>
-							{visibleItems.map(({ name, index }) => {
-								const row = Math.floor(index / COLUMNS);
-								const col = index % COLUMNS;
+						<Flex
+							w="100%"
+							h={VIEWPORT_HEIGHT}
+							overflowY="auto"
+							position="relative"
+							gap={"8px"}
+							onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
+						>
+							<Flex w="100%" position="relative" gap={"8px"} style={{ height: totalRows * ROW_HEIGHT }}>
+								{visibleItems.map(({ name, index }) => {
+									const row = Math.floor(index / COLUMNS);
+									const col = index % COLUMNS;
 
-								return (
-									<IconButton
-										key={name}
-										title={name}
-										onClick={() => handleSelect(name)}
-										position="absolute"
-										top={`${row * ROW_HEIGHT}px`}
-										left={`${(col / COLUMNS) * 100}%`}
-										w={`${100 / COLUMNS}%`}
-										h={`${ROW_HEIGHT}px`}
-									>
-										<IconPreview name={name} size={22} />
-									</IconButton>
-								);
-							})}
+									return (
+										<IconButton
+											key={name}
+											title={name}
+											onClick={() => handleSelect(name)}
+											position="absolute"
+											top={`${row * ROW_HEIGHT}px`}
+											left={`${(col / COLUMNS) * 100}%`}
+											w={`${100 / COLUMNS}%`}
+											h={`${ROW_HEIGHT}px`}
+										>
+											<IconPreview name={name} size={22} />
+										</IconButton>
+									);
+								})}
+							</Flex>
 						</Flex>
 					</Flex>
-				</Flex>
-			)}
+				}
+			</AnimatePresence>
 		</Flex>
 	);
 }

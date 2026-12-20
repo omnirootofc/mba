@@ -23,6 +23,10 @@ export const Checkbox = ({ value, onChange }: CheckboxProps) => {
 				style={{ position: "absolute", top: -99999, left: -99999, opacity: 0, visibility: "hidden" }}
 			/>
 			<Flex
+				minW={"30px"}
+				minH={"30px"}
+				justify={"center"}
+				align={"center"}
 				border={"2px solid"}
 				borderRadius={"12px"}
 				color={{ base: value ? "primary-text" : "text" }}
@@ -32,6 +36,8 @@ export const Checkbox = ({ value, onChange }: CheckboxProps) => {
 				className="uikit-action-transition"
 			>
 				<AIcon
+					w={"22px"}
+					h={"22px"}
 					visibility={value ? "visible" : "hidden"}
 					animate={value ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
 					transition={{ duration: 0.1 }}
