@@ -13,7 +13,10 @@ export const useHabitEntries = createQuery<UseHabitRecordsOptions, HabitEntry[]>
 	},
 });
 
-export type UseHabitRecordUpsertOptions = { selector: Selector<HabitEntry>; data: Partial<HabitEntryCreate> };
+export type UseHabitRecordUpsertOptions = {
+	selector: Selector<HabitEntry>;
+	data: Partial<HabitEntryCreate> & { date: HabitEntry["date"] };
+};
 
 export const useHabitEntriesUpsert = createMutation<UseHabitRecordUpsertOptions, any>()({
 	name: "habit_records",

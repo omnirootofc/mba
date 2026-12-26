@@ -30,7 +30,7 @@ export const HabitEntriesList = ({ habitId }: HabitEntriesListProps) => {
 		<Flex gap={"4px"}>
 			{dates.map((date) => {
 				const findedEntry = habit_records?.find((hr) => hr.habitId === habitId && hr.date === date);
-				const isComplete = findedEntry?.value >= findedEntry?.target;
+				const isComplete = (findedEntry?.value || 0) >= (findedEntry?.target || 1);
 				console.log({ findedEntry, isComplete });
 
 				return (

@@ -16,7 +16,7 @@ export const SystemPage = () => {
 	const habitCreateModal = useModals("habits", "create");
 
 	const { system } = useSystem({ id: systemId });
-	const { habits } = useHabits({ system_id: systemId });
+	const { habits } = useHabits({ disciplineId: systemId });
 	const { systemMutate: removeSystem } = useSystemRemove();
 
 	const onRemoveSystemClick = () => {
@@ -59,7 +59,7 @@ export const SystemPage = () => {
 							<Typo variant="headline">Habits</Typo>
 						</Section.Left>
 						<Section.Right>
-							<IconButton onClick={() => habitCreateModal.open({ system_id: systemId })}>
+							<IconButton onClick={() => habitCreateModal.open({ disciplineId: systemId })}>
 								<IconPlus />
 							</IconButton>
 						</Section.Right>

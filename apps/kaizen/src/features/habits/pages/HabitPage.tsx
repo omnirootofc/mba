@@ -21,7 +21,7 @@ export const HabitPage = () => {
 	const { habitMutate: removeHabit } = useHabitRemove();
 	// const normalizedHabitRecords = normalizeHabitRecords(habit_records, 30, new Date(), habitId);
 	const completedRecordDates = habit_records?.map((hr) => {
-		if (hr.value >= hr.target) return hr.date;
+		if ((hr?.value || 0) >= (hr?.target || 1)) return hr.date;
 		return undefined;
 	});
 

@@ -23,12 +23,12 @@ export const Hello = () => {
 			habits: habits
 				?.filter((habit) => {
 					const record = habit_records?.find(
-						(hr) => hr.habit_id === habit.id && hr.date === ddate.getDate(selectedDate),
+						(hr) => hr.habitId === habit.id && hr.date === ddate.getDate(selectedDate),
 					);
 					console.log({ record });
 
 					if (!record) return habit;
-					if (record.value >= record.target) return undefined;
+					if ((record?.value || 0) >= (record?.target || 1)) return undefined;
 					return habit;
 				})
 				.filter(Boolean).length,

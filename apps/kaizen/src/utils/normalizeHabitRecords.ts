@@ -2,18 +2,18 @@
 // import type { HabitEntries } from "~/server/schema/habit.schema.ts";
 
 import dayjs from "dayjs";
-import type { HabitRecord } from "@/api/dbold";
+import type { HabitEntry } from "@/api/db.ts";
 import { ddate } from "@/utils/ddate.ts";
 import { generateUniqueId } from "@/utils/generateRandomId.tsx";
 
 export const normalizeHabitRecords = (
-	records: HabitRecord[] | undefined,
+	records: HabitEntry[] | undefined,
 	length = 10,
 	fromDate: null | string | Date = null,
 	habitId: null | string = null,
 ) => {
-	const map = new Map<string, HabitRecord>();
-	const result: HabitRecord[] = [];
+	const map = new Map<string, HabitEntry>();
+	const result: HabitEntry[] = [];
 
 	records?.forEach((r) => {
 		const key = dayjs(r.date).format("YYYY-MM-DD");
@@ -32,6 +32,8 @@ export const normalizeHabitRecords = (
 				date: ddate.getDate(date),
 				value: 0,
 				target: 1,
+				kind: "toggle",
+				status: "active",
 				habitId: habitId || "",
 			},
 		);
