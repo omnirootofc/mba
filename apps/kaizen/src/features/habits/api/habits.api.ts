@@ -1,33 +1,26 @@
 import { createMutation, createQuery } from "@kane-ui/utils";
+import type { Selector } from "@signaldb/core";
 import { v7 } from "uuid";
 import { client } from "@/api/api.ts";
-import { db, type Habit, type HabitCreate } from "@/api/dbold";
+import { db, type Habit, type HabitCreate } from "@/api/db.ts";
 
-export interface UseHabitsOptions {
-	system_id?: string;
-}
+export type UseHabitsOptions = Selector<Habit>;
 
 export const useHabits = createQuery<UseHabitsOptions, Habit[]>()({
 	name: "habits",
 	queryKey: (params) => [params],
-	queryFn: async ({ system_id }) => {
-		let habits = await db.habits.toArray();
-
-		if (system_id) {
-			habits = habits.filter((h) => h.system_id === system_id);
-		}
-
-		return habits;
+	queryFn: async (selector) => {
+		return db.habits.find(selector).fetch();
 	},
 });
 
-export const useHabit = createQuery<Pick<Habit, "id">, Habit>()({
+export type UseHabitOptions = Selector<Habit>;
+
+export const useHabit = createQuery<UseHabitOptions, Habit | undefined>()({
 	name: "habit",
 	queryKey: (params) => [params],
-	queryFn: async ({ id }) => {
-		const system = await db.habits.where("id").equals(id).first();
-		if (!system) throw `system ${id} not found`;
-		return system;
+	queryFn: async (selector) => {
+		return db.habits.findOne(selector);
 	},
 });
 
@@ -40,7 +33,7 @@ export const useHabitCreate = createMutation<HabitCreate, Habit>()({
 			...params,
 		};
 
-		await db.habits.add(newHabit);
+		db.habits.insert(newHabit);
 		return newHabit;
 	},
 	onSuccess: () => {
@@ -48,11 +41,14 @@ export const useHabitCreate = createMutation<HabitCreate, Habit>()({
 	},
 });
 
-export const useHabitRemove = createMutation<Pick<Habit, "id">, any>()({
+export type UseHabitRemoveOptions = Selector<Habit>;
+
+export const useHabitRemove = createMutation<UseHabitRemoveOptions, any>()({
 	name: "habit",
 	mutationKey: ["remove"],
-	mutationFn: async ({ id }) => {
-		await db.habits.where("id").equals(id).delete();
+	mutationFn: async (selector) => {
+		db.habits.removeOne(selector);
+		return true;
 	},
 	onSuccess: () => {
 		client.invalidateQueries({ queryKey: ["get", "habits"] });

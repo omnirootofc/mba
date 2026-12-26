@@ -4,7 +4,7 @@ import type { Discipline } from "@/api/db.ts";
 interface UseModals {
 	habits: {
 		view: any;
-		create: { system_id: string };
+		create: { disciplineId: Discipline["id"] | null | undefined };
 	};
 	tasks: {
 		view: { taskId: string };

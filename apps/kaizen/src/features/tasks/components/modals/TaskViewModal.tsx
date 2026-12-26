@@ -1,4 +1,4 @@
-import { Sheet } from "@kane-ui/react";
+import { Card, Sheet, SplitRow, Typo } from "@kane-ui/react";
 import { useDisciplineOne } from "@/features/disciplines/api/disciplines.api.ts";
 import { DisciplineSelect } from "@/features/disciplines/components/DisciplineSelect.tsx";
 import { useTaskOne, useTaskUpdate } from "@/features/tasks/api/tasks.api.ts";
@@ -15,12 +15,21 @@ export const TaskViewModal = () => {
 
 	return (
 		<Sheet isOpen={taskViewModal.isOpen} onChange={taskViewModal.set} title={task?.name}>
-			<DisciplineSelect
-				value={discipline}
-				onChange={(newDiscipline) => {
-					updateTask({ id: task?.id, disciplineId: newDiscipline?.id });
-				}}
-			/>
+			<Card>
+				<SplitRow.Root>
+					<SplitRow.Item>
+						<Typo variant="headline">Discipline</Typo>
+					</SplitRow.Item>
+					<SplitRow.Item>
+						<DisciplineSelect
+							value={discipline}
+							onChange={(newDiscipline) => {
+								updateTask({ id: task?.id, disciplineId: newDiscipline?.id });
+							}}
+						/>
+					</SplitRow.Item>
+				</SplitRow.Root>
+			</Card>
 			{/* <Flex></Flex> */}
 		</Sheet>
 	);

@@ -2,7 +2,11 @@ import { IconButton, type IconButtonProps, Typo } from "@kane-ui/react";
 import dayjs from "dayjs";
 import { type MouseEvent, useEffect, useState } from "react";
 import type { HabitRecord } from "@/api/dbold";
-import { useHabitRecordCreate, useHabitRecordUpdate } from "@/features/habits/api/habits_records.api.ts";
+import {
+	useHabitEntriesUpsert,
+	// useHabitRecordCreate,
+	// useHabitRecordUpdate,
+} from "@/features/habits/api/habits_records.api.ts";
 import { useGlobalStore } from "@/stores/global.store.ts";
 
 interface Props extends IconButtonProps {
@@ -13,8 +17,9 @@ export const HabitRecordItem: React.FC<Props> = ({ record, ...rest }) => {
 	const isSelected = selectedDate === record.date;
 	const [isCompleted, setIsCompleted] = useState(record.value >= record.target);
 
-	const { habitMutate: habitRecordCreate } = useHabitRecordCreate();
-	const { habitMutate: habitRecordUpdate } = useHabitRecordUpdate();
+	// const { habitMutate: habitRecordCreate } = useHabitRecordCreate();
+	// const { habitMutate: habitRecordUpdate } = useHabitRecordUpdate();
+	const { habit_recordsMutate: upsertHabitEntry } = useHabitEntriesUpsert();
 
 	useEffect(() => {
 		setIsCompleted(record.value >= record.target);
@@ -32,14 +37,24 @@ export const HabitRecordItem: React.FC<Props> = ({ record, ...rest }) => {
 	const onHabitRecordClick = (event: MouseEvent<HTMLButtonElement>) => {
 		event.stopPropagation();
 		event.preventDefault();
-		// CREATE RECORD
-		if (record.id.includes("normalize")) {
-			habitRecordCreate({ value: 1, target: 1, date: record.date, habit_id: record.habit_id });
-			return;
-		}
-		// UPDATE RECORD
+		upsertHabitEntry({
+			selector: { id: record.id },
+			data: {
+				value: record.value === 1 ? 0 : 1,
+				target: 1,
+				date: record.date,
+				// kind: record.
+				habitId: record.habit_id,
+			},
+		});
+		// // CREATE RECORD
+		// // if (record.id.includes("normalize")) {
+		// // 	habitRecordCreate({  });
+		// // 	return;
+		// // }
+		// // UPDATE RECORD
 
-		habitRecordUpdate({ id: record.id, data: { value: record.value === 1 ? 0 : 1 } });
+		// habitRecordUpdate({ id: record.id, data: { value: record.value === 1 ? 0 : 1 } });
 	};
 
 	return (

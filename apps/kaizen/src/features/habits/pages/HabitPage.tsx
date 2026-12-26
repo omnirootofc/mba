@@ -4,22 +4,20 @@ import { getRouteApi } from "@tanstack/react-router";
 import { Fragment } from "react";
 import { ActivityCalendar } from "@/components/ActivityCalendar.tsx";
 import { useHabit, useHabitRemove } from "@/features/habits/api/habits.api.ts";
-import { useHabitRecords, useHabitRecordUpsert } from "@/features/habits/api/habits_records.api.ts";
-import { useSystem } from "@/features/systems/api/systems.api.ts";
-import { SystemItem } from "@/features/systems/components/SystemItem.tsx";
+import { useHabitEntries, useHabitEntriesUpsert } from "@/features/habits/api/habits_records.api.ts";
 
 const route = getRouteApi("/habits/$habitId");
 
 export const HabitPage = () => {
 	const { habitId } = route.useParams();
-	// const navigate = route.useNavigate();
+	const navigate = route.useNavigate();
 
 	const { habit } = useHabit({ id: habitId });
-	const { habit_records } = useHabitRecords({ habit_id: habitId });
+	const { habit_records } = useHabitEntries({ habitId });
 	// const { habitMutate: habitRecordCreate } = useHabitRecordCreate();
-	const { habit_recordMutate: habitRecordUpsert } = useHabitRecordUpsert();
+	const { habit_recordsMutate: habitRecordUpsert } = useHabitEntriesUpsert();
 
-	const { system } = useSystem({ id: habit?.system_id! });
+	// const { system } = useSystem({ id: habit?.system_id! });
 	const { habitMutate: removeHabit } = useHabitRemove();
 	// const normalizedHabitRecords = normalizeHabitRecords(habit_records, 30, new Date(), habitId);
 	const completedRecordDates = habit_records?.map((hr) => {
@@ -32,17 +30,21 @@ export const HabitPage = () => {
 		const isAlreadyChecked = completedRecordDates?.find((d) => d === date) ? true : false;
 		const nextValue = isAlreadyChecked ? 0 : 1;
 
-		habitRecordUpsert({ date, habit_id: habit?.id || "", data: { value: nextValue } });
+		habitRecordUpsert({ selector: { date, habitId: habit?.id }, data: { date, value: nextValue } });
 	};
 
 	const onDeleteHabitClick = () => {
 		if (!habit) return;
-		// const systemId = habit.system_id;
+		const { disciplineId } = habit;
 		removeHabit(
 			{ id: habit?.id },
 			{
 				onSuccess: () => {
-					// navigate({ to: "/systems/$systemId", params: { systemId } });
+					if (disciplineId) {
+						navigate({ to: "/discipline/$disciplineId", params: { disciplineId } });
+					} else {
+						navigate({ to: "/dojo" });
+					}
 				},
 			},
 		);
@@ -51,7 +53,7 @@ export const HabitPage = () => {
 	return (
 		<Fragment>
 			{/* <Card> */}
-			<Typo variant="title">{habit?.title}</Typo>
+			<Typo variant="title">{habit?.name}</Typo>
 			<List.Root>
 				{/* <List.Item></List.Item> */}
 				<List.Item>
@@ -60,12 +62,12 @@ export const HabitPage = () => {
 				<List.Item>
 					<Typo>Kind: {habit?.kind}</Typo>
 				</List.Item>
-				{system && (
+				{/* {system && (
 					<List.Item>
 						<Typo>System:</Typo>
 						<SystemItem system={system} />
 					</List.Item>
-				)}
+				)} */}
 				<List.Item>
 					<Typo>Status: {habit?.status}</Typo>
 				</List.Item>

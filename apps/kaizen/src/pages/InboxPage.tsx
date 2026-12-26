@@ -4,7 +4,7 @@ import { TasksSection } from "@/features/tasks/components/TasksSection.tsx";
 export const InboxPage = () => {
 	return (
 		<Fragment>
-			<TasksSection />
+			<TasksSection options={{ disciplineId: null }} />
 		</Fragment>
 	);
 };

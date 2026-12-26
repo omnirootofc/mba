@@ -32,7 +32,7 @@ export const normalizeHabitRecords = (
 				date: ddate.getDate(date),
 				value: 0,
 				target: 1,
-				habit_id: habitId || "",
+				habitId: habitId || "",
 			},
 		);
 	}

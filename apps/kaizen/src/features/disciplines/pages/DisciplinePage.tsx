@@ -3,6 +3,7 @@ import { IconEdit, IconTrash } from "@tabler/icons-react";
 import { getRouteApi } from "@tanstack/react-router";
 import { Fragment } from "react";
 import { useDisciplineOne } from "@/features/disciplines/api/disciplines.api.ts";
+import { HabitsSection } from "@/features/habits/components/HabitsSection.tsx";
 import { TasksSection } from "@/features/tasks/components/TasksSection.tsx";
 
 const route = getRouteApi("/discipline/$disciplineId");
@@ -27,6 +28,7 @@ export const DisciplinePage = () => {
 					</Flex>
 				}
 			/>
+			<HabitsSection disciplineId={disciplineId} selector={{ disciplineId }} />
 			<TasksSection options={{ disciplineId }} />
 		</Fragment>
 	);

@@ -1,7 +1,7 @@
-import { Button, Flex, Input, Input2, Sheet, Typo } from "@kane-ui/react";
+import { Button, Flex, Input2, Sheet, Typo } from "@kane-ui/react";
 import { useForm } from "@tanstack/react-form";
 import { Fragment } from "react/jsx-runtime";
-import type { HabitCreate } from "@/api/dbold";
+import type { HabitCreate } from "@/api/db.ts";
 import { useHabitCreate } from "@/features/habits/api/habits.api.ts";
 import { useModals } from "@/hooks/useModals.tsx";
 
@@ -10,12 +10,12 @@ export const HabitsCreateModal = () => {
 	const habitsCreateModal = useModals("habits", "create");
 	const form = useForm({
 		defaultValues: {
-			title: "",
+			name: "",
 			kind: "toggle",
 			status: "active",
 			unit: "",
 			target: 1,
-			system_id: habitsCreateModal.payload?.system_id,
+			disciplineId: habitsCreateModal.payload?.disciplineId,
 		} as HabitCreate,
 		onSubmit: ({ value, formApi }) => {
 			createHabit(value, {
@@ -40,9 +40,9 @@ export const HabitsCreateModal = () => {
 				</Button>
 			}
 		>
-			<form.Field name="title">
+			<form.Field name="name">
 				{({ state, handleChange, handleBlur }) => (
-					<Input placeholder="Title" value={state.value} onChange={handleChange} onBlur={handleBlur} />
+					<Input2 placeholder="Title" value={state.value} onChange={handleChange} onBlur={handleBlur} />
 				)}
 			</form.Field>
 			<form.Field name="kind">
@@ -59,13 +59,6 @@ export const HabitsCreateModal = () => {
 							>
 								Toggle
 							</Button>
-							{/* <Button
-								w={"100%"}
-								palette={state.value === "numeric" ? "primary" : "neutral"}
-								onClick={() => handleChange("numeric")}
-							>
-								Numeric
-							</Button> */}
 						</Flex>
 					);
 				}}
@@ -82,7 +75,7 @@ export const HabitsCreateModal = () => {
 											<Input2
 												placeholder="Target"
 												value={state.value}
-												onChange={handleChange}
+												onChange={(v) => handleChange(Number(v))}
 												onBlur={handleBlur}
 											/>
 										);
@@ -107,9 +100,14 @@ export const HabitsCreateModal = () => {
 				}}
 			</form.Subscribe>
 
-			<form.Field name="system_id">
+			<form.Field name="disciplineId">
 				{({ state, handleChange, handleBlur }) => (
-					<Input placeholder="system_id" value={state.value} onChange={handleChange} onBlur={handleBlur} />
+					<Input2
+						placeholder="disciplineId"
+						value={state.value}
+						onChange={handleChange}
+						onBlur={handleBlur}
+					/>
 				)}
 			</form.Field>
 		</Sheet>

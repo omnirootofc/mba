@@ -1,36 +1,35 @@
-import { Card, IconButton, List, Section, Typo } from "@kane-ui/react";
+import { IconButton, Section2 } from "@kane-ui/react";
 import { IconPlus } from "@tabler/icons-react";
+import type { Discipline } from "@/api/db.ts";
 import { type UseHabitsOptions, useHabits } from "@/features/habits/api/habits.api.ts";
 import { HabitItem } from "@/features/habits/components/HabitItem.tsx";
 import { useModals } from "@/hooks/useModals.tsx";
 
-interface HabitsSectionProps extends UseHabitsOptions {}
+interface HabitsSectionProps {
+	disciplineId?: Discipline["id"];
+	selector?: UseHabitsOptions;
+}
 
-export const HabitsSection = (options: HabitsSectionProps) => {
+export const HabitsSection = ({ disciplineId, selector }: HabitsSectionProps) => {
 	const habitCreateModal = useModals("habits", "create");
-	const { habits } = useHabits(options);
+	const { habits } = useHabits(selector);
 
 	return (
-		<Card>
-			<Section.Root>
-				<Section.Header>
-					<Section.Left>
-						<Typo variant="headline">Habits</Typo>
-					</Section.Left>
-					<Section.Right>
-						<IconButton onClick={() => habitCreateModal.open({ system_id: options.system_id || "" })}>
-							<IconPlus />
-						</IconButton>
-					</Section.Right>
-				</Section.Header>
-				<Section.Content>
-					<List.Root>
-						{habits?.map((habit) => {
-							return <HabitItem key={habit.id} habit={habit} />;
-						})}
-					</List.Root>
-				</Section.Content>
-			</Section.Root>
-		</Card>
+		<Section2
+			title="Habits"
+			actionsSlot={
+				<>
+					<IconButton shape="pill" palette="primary" onClick={() => habitCreateModal.open({ disciplineId })}>
+						<IconPlus />
+					</IconButton>
+				</>
+			}
+		>
+			{habits?.map((habit) => {
+				return <HabitItem key={habit.id} habit={habit} />;
+			})}
+		</Section2>
 	);
 };
+
+<HabitsSection />;

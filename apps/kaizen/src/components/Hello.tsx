@@ -3,7 +3,7 @@ import { ddate } from "@kane-ui/utils";
 import { IconListCheck, IconRepeat } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import { useHabits } from "@/features/habits/api/habits.api.ts";
-import { useHabitRecords } from "@/features/habits/api/habits_records.api.ts";
+import { useHabitEntries } from "@/features/habits/api/habits_records.api.ts";
 import { useGlobalStore } from "@/stores/global.store.ts";
 
 interface Ntc {
@@ -13,10 +13,10 @@ interface Ntc {
 
 export const Hello = () => {
 	const { habits } = useHabits();
-	const { habit_records } = useHabitRecords();
+	const { habit_records } = useHabitEntries();
 	const { selectedDate } = useGlobalStore();
 
-	const [needToComplete, setNeedToComplete] = useState<Ntc>({ habits: 0,  tasks: 0 });
+	const [needToComplete, setNeedToComplete] = useState<Ntc>({ habits: 0, tasks: 0 });
 
 	useEffect(() => {
 		const nextNtc = {
@@ -33,7 +33,7 @@ export const Hello = () => {
 				})
 				.filter(Boolean).length,
 
-        tasks: 0,
+			tasks: 0,
 		};
 		setNeedToComplete(nextNtc);
 	}, [habits, habit_records]);
