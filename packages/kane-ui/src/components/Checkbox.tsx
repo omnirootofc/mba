@@ -1,17 +1,22 @@
 import { Flex, Icon } from "@chakra-ui/react";
 import { IconCheck } from "@tabler/icons-react";
 import { motion } from "motion/react";
+import type { MouseEvent } from "react";
 
 const AIcon = motion.create(Icon);
 
 export interface CheckboxProps {
 	value: boolean;
 	onChange: (nextState: boolean) => void;
+	onClick?: (e: MouseEvent<HTMLDivElement>) => void;
 }
 
-export const Checkbox = ({ value, onChange }: CheckboxProps) => {
-	const onCheckedChange = () => {
+export const Checkbox = ({ value, onChange, onClick }: CheckboxProps) => {
+	const onCheckedChange = (e: MouseEvent<HTMLDivElement>) => {
+		e?.stopPropagation();
+		e?.preventDefault();
 		onChange(!value);
+		onClick?.(e);
 	};
 
 	return (
@@ -19,7 +24,7 @@ export const Checkbox = ({ value, onChange }: CheckboxProps) => {
 			<input
 				type="checkbox"
 				checked={value}
-				onChange={() => onCheckedChange()}
+				onChange={() => onChange(!value)}
 				style={{ position: "absolute", top: -99999, left: -99999, opacity: 0, visibility: "hidden" }}
 			/>
 			<Flex
