@@ -27,6 +27,7 @@
       "@phosphor-icons/react": "^2.1.10",
       "@signaldb/core": "^2.1.1",
       "@signaldb/indexeddb": "^2.0.1",
+      "@signaldb/localstorage": "^2.0.0",
       "@signaldb/maverickjs": "^2.0.0",
       "@tabler/icons-react": "^3.50.0",
       "@tanstack/react-form": "^1.33.6",
@@ -59,6 +60,7 @@
   },
   "dependencies": {
     "@signaldb/indexeddb": "catalog:",
+    "@signaldb/localstorage": "catalog:",
     "@signaldb/maverickjs": "catalog:"
   }
 }

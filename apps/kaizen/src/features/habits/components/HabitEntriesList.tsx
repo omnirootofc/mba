@@ -2,16 +2,18 @@ import { Flex } from "@kane-ui/react";
 import dayjs from "dayjs";
 import type { Habit } from "@/api/db.ts";
 import { useHabitEntries, useHabitEntriesUpsert } from "@/features/habits/api/habits_records.api.ts";
+import { useGlobalStore } from "@/stores/global.store.ts";
 
 interface HabitEntriesListProps {
 	habitId: Habit["id"];
 }
 
 export const HabitEntriesList = ({ habitId }: HabitEntriesListProps) => {
+	const { selectedDate } = useGlobalStore();
 	const { habit_records } = useHabitEntries({ habitId });
 	const { habit_recordsMutate: upsertHabitEntry } = useHabitEntriesUpsert();
 	const dates = Array.from({ length: 5 }, (_, index) => {
-		const todayDate = dayjs();
+		const todayDate = selectedDate ? dayjs(selectedDate) : dayjs();
 		if (index === 0) return todayDate.format("YYYY-MM-DD");
 		return todayDate.subtract(index, "day").format("YYYY-MM-DD");
 	}).reverse();

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Tooltip } from "./Tooltip.tsx";
 import { Typo } from "./Typo.tsx";
 
-interface Section2Props {
+export interface Section2Props {
 	title?: string;
 	description?: string;
 	actionsSlot?: ReactNode;
@@ -24,8 +24,8 @@ export const Section2 = ({ title, description, actionsSlot, children }: Section2
 				gap={"8px"}
 				borderTopLeftRadius={"24px"}
 				borderTopRightRadius={"24px"}
-				borderBottomLeftRadius={(children as any[])?.length ? "8px" : "24px"}
-				borderBottomRightRadius={(children as any[])?.length ? "8px" : "24px"}
+				borderBottomLeftRadius={(children as any[])?.length || 0 ? "8px !important" : "24px !important"}
+				borderBottomRightRadius={(children as any[])?.length || 0 ? "8px !important" : "24px !important"}
 			>
 				<Flex justify={"start"} align={"center"} w="100%" h={"100%"} gap={"4px"}>
 					<Typo variant="title">{title}</Typo>

@@ -1,4 +1,4 @@
-import { Card, Flex, IconButton, Section, Typo } from "@kane-ui/react";
+import { Flex, IconButton, Section2, Typo } from "@kane-ui/react";
 import { IconCalendar } from "@tabler/icons-react";
 import { useMemo } from "react";
 import { useModals } from "@/hooks/useModals.tsx";
@@ -38,50 +38,45 @@ export const WeekPanel = () => {
 	const todayStr = ddate.getDate(new Date());
 
 	return (
-		<Card>
-			<Section.Root>
-				<Section.Header>
-					<Section.Left>
-						<Typo variant="headline">Day</Typo>
-					</Section.Left>
-					<Section.Right>
-						<IconButton onClick={() => globalDateSelectModal.open()}>
-							<IconCalendar />
-						</IconButton>
-					</Section.Right>
-				</Section.Header>
-				<Section.Content>
-					<Flex w="100%" justify="space-between" gap="4px">
-						{days.map((day) => {
-							const isSelected = day.dateStr === selectedDate;
-							const isToday = day.dateStr === todayStr;
+		<Section2
+			title="Day"
+			actionsSlot={
+				<>
+					<IconButton shape="pill" palette="primary" onClick={() => globalDateSelectModal.open()}>
+						<IconCalendar />
+					</IconButton>
+				</>
+			}
+		>
+			<Flex w="100%" justify="space-between" gap="4px" p={"8px"}>
+				{days.map((day) => {
+					const isSelected = day.dateStr === selectedDate;
+					const isToday = day.dateStr === todayStr;
 
-							return (
-								<Flex
-									key={day.dateStr}
-									w="100%"
-									gap="4px"
-									direction={"column"}
-									p="8px 2px"
-									color={isSelected ? "primary-text" : "subtext"}
-									bg={isSelected ? "primary" : "neutral"}
-									_hover={{ bg: isSelected ? "primary-active" : "neutral-active" }}
-									borderRadius={"15px"}
-									justify={"center"}
-									align={"center"}
-									transition={"background 120ms, color 120ms"}
-									cursor={"pointer"}
-									data-today={isToday || undefined}
-									onClick={() => setSelectedDate(day.dateStr)}
-								>
-									<Typo>{day.dayName}</Typo>
-									<Typo>{day.day}</Typo>
-								</Flex>
-							);
-						})}
-					</Flex>
-				</Section.Content>
-			</Section.Root>
-		</Card>
+					return (
+						<Flex
+							key={day.dateStr}
+							w="100%"
+							gap="4px"
+							direction={"column"}
+							p="8px 2px"
+							color={isSelected ? "primary-text" : "subtext"}
+							bg={isSelected ? "primary" : "neutral"}
+							_hover={{ bg: isSelected ? "primary-active" : "neutral-active" }}
+							borderRadius={"15px"}
+							justify={"center"}
+							align={"center"}
+							transition={"background 120ms, color 120ms"}
+							cursor={"pointer"}
+							data-today={isToday || undefined}
+							onClick={() => setSelectedDate(day.dateStr)}
+						>
+							<Typo>{day.dayName}</Typo>
+							<Typo>{day.day}</Typo>
+						</Flex>
+					);
+				})}
+			</Flex>
+		</Section2>
 	);
 };

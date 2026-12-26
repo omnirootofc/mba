@@ -1,31 +1,43 @@
-import { Button } from "@kane-ui/react";
-import { Fragment } from "react";
+import { Button, Sheet, Typo } from "@kane-ui/react";
+import { Fragment, useState } from "react";
+import { Hello } from "@/components/Hello.tsx";
+import { WeekPanel } from "@/components/WeekPanel.tsx";
+import { HabitsSection } from "@/features/habits/components/HabitsSection.tsx";
+import { TasksSection } from "@/features/tasks/components/TasksSection.tsx";
 
 export const HomePage = () => {
+	const [deleteDbModalIsOpen, setDeleteDbModalIsOpen] = useState(false);
 	return (
 		<Fragment>
-			<Button palette="primary" onClick={() => indexedDB.deleteDatabase("KaizenDB")}>
+			<Hello />
+			<WeekPanel />
+
+			<HabitsSection selector={{}} />
+			<TasksSection />
+			<Button palette="primary" onClick={() => setDeleteDbModalIsOpen(true)}>
 				Delete KaizenDB
 			</Button>
-			{/* <LazyIcon name="Avocado" weight="duotone" size={42} /> */}
-			{/* <Flex>
-				<form
-					onSubmit={(e) => {
-						e.preventDefault();
-						console.log("opa");
 
-						db.tasks.insert({ title: a, done: false });
-					}}
-				>
-					<input value={a} onChange={(e) => setA(e.target.value)} />
-				</form>
-			</Flex>
-			{data?.map((task) => {
-				return <Flex key={task.id}>{task.title}</Flex>;
-			})} */}
-			{/* <Hello />
-			<WeekPanel />
-			<HabitsSection /> */}
+			<Sheet
+				title="Delete KaizenDB"
+				isOpen={deleteDbModalIsOpen}
+				onChange={setDeleteDbModalIsOpen}
+				negativeSlot={<Button onClick={() => setDeleteDbModalIsOpen(false)}>Cancel</Button>}
+				positiveSlot={
+					<Button
+						palette="primary"
+						onClick={() => {
+							indexedDB.deleteDatabase("KaizenDB");
+							setDeleteDbModalIsOpen(false);
+							navigation.reload();
+						}}
+					>
+						Delete
+					</Button>
+				}
+			>
+				<Typo>You really want to delete all data?</Typo>
+			</Sheet>
 		</Fragment>
 	);
 };

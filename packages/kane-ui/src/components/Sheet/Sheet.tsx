@@ -246,7 +246,7 @@ export const Sheet = ({
 						)}
 
 						<Flex justify="space-between" align="center" w="100%">
-							<Flex direction="column" justify={"center"}>
+							<Flex direction="column" justify={"center"} gap={"4px"}>
 								{title && <Typo variant="headline">{title}</Typo>}
 								{description && <Typo color="subtext">{description}</Typo>}
 							</Flex>

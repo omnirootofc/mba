@@ -1,5 +1,5 @@
 import { Collection, DefaultDataAdapter } from "@signaldb/core";
-import createIndexedDBAdapter from "@signaldb/indexeddb";
+import createLocalStorageAdapter from "@signaldb/localstorage";
 
 type Status = "active" | "archived";
 
@@ -50,19 +50,20 @@ export type HabitEntryCreate = Omit<HabitEntry, "id">;
 export type HabitEntryUpdate = Partial<HabitEntry>;
 
 const DBAdapter = new DefaultDataAdapter({
-	storage: createIndexedDBAdapter({
-		version: 1,
-		databaseName: "KaizenDB",
-		schema: {
-			disciplines: ["id", "icon", "name"],
-			tasks: ["id", "name", "completed", "status", "disciplineId"],
-			habits: ["id", "name", "target", "kind", "unit", "status", "disciplineId"],
-			habitsEntries: ["id", "value", "target", "kind", "date", "habitId", "status", "disciplineId"],
-		},
-		onUpgrade: async (database, transaction, oldVersion, newVersion) => {
-			console.log("@db", database, transaction, oldVersion, newVersion);
-		},
-	}),
+	storage: (name) => createLocalStorageAdapter(name, { databaseName: "KaizenDB" }),
+	// storage: createIndexedDBAdapter({
+	// 	version: 1,
+	// 	databaseName: "KaizenDB",
+	// 	schema: {
+	// 		disciplines: ["id", "icon", "name"],
+	// 		tasks: ["id", "name", "completed", "status", "disciplineId"],
+	// 		habits: ["id", "name", "target", "kind", "unit", "status", "disciplineId"],
+	// 		habitsEntries: ["id", "value", "target", "kind", "date", "habitId", "status", "disciplineId"],
+	// 	},
+	// 	onUpgrade: async (database, transaction, oldVersion, newVersion) => {
+	// 		console.log("@db", database, transaction, oldVersion, newVersion);
+	// 	},
+	// }),
 });
 
 const disciplines = new Collection<Discipline>("disciplines", DBAdapter);

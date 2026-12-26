@@ -6,6 +6,7 @@
       "name": "mba-monorepo",
       "dependencies": {
         "@signaldb/indexeddb": "catalog:",
+        "@signaldb/localstorage": "catalog:",
         "@signaldb/maverickjs": "catalog:",
       },
     },
@@ -249,6 +250,7 @@
     "@phosphor-icons/react": "^2.1.10",
     "@signaldb/core": "^2.1.1",
     "@signaldb/indexeddb": "^2.0.1",
+    "@signaldb/localstorage": "^2.0.0",
     "@signaldb/maverickjs": "^2.0.0",
     "@tabler/icons-react": "^3.50.0",
     "@tanstack/react-form": "^1.33.6",
@@ -622,6 +624,8 @@
     "@signaldb/core": ["@signaldb/core@2.1.1", "", { "dependencies": { "fast-sort": "^3.4.1", "mingo": "^7.2.4" } }, "sha512-M40TA+8VsnbE3RaGxOx1OnAEXT4RFvGUzP/7p1UuCT1a1FyY2ogHgvU9taM/dEwAse1t3lhm4gpzJoFrga2zjA=="],
 
     "@signaldb/indexeddb": ["@signaldb/indexeddb@2.0.1", "", { "peerDependencies": { "@signaldb/core": "^2.0.0-0" } }, "sha512-Hzy57uh0R7Ioe5gU3cZuJOgJD5VxctYPTLTl8Kuq9pwJZtCjk6Hqk4SaFUH/ne6RVeuxb7FaGQSpKMasVgbk0w=="],
+
+    "@signaldb/localstorage": ["@signaldb/localstorage@2.0.0", "", { "peerDependencies": { "@signaldb/core": "^2.0.0-0" } }, "sha512-gSyC+K+btaZkDwrZLFgwxeFIV5MeKx4mA4Ii20sIyxDqKZbGJbFbXkpeZ2GBNKvtLWkWZOg6VqSKYZduqO6MQA=="],
 
     "@signaldb/maverickjs": ["@signaldb/maverickjs@2.0.0", "", { "peerDependencies": { "@maverick-js/signals": "5.x.x || 6.x", "@signaldb/core": "1.x || ^2.0.0-0" } }, "sha512-owC+vw1glF+HdXvTMeBbtQYicJnO521yAT7kktGnNbD0TmX0oZmRAySdsa2YfmjvHEjRcK3xgKnLxPAdVsEr0g=="],
 

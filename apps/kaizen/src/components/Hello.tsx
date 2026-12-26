@@ -36,7 +36,7 @@ export const Hello = () => {
 			tasks: 0,
 		};
 		setNeedToComplete(nextNtc);
-	}, [habits, habit_records]);
+	}, [habits, habit_records, selectedDate]);
 	return (
 		<Card>
 			<Typo variant="title">Hi</Typo>

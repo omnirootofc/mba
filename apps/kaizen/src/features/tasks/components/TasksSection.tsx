@@ -1,4 +1,4 @@
-import { IconButton, Section2 } from "@kane-ui/react";
+import { IconButton, Section2, type Section2Props } from "@kane-ui/react";
 import { IconPlus } from "@tabler/icons-react";
 import type { Discipline } from "@/api/db.ts";
 import { type UseTasksListOptions, useTasksList } from "@/features/tasks/api/tasks.api.ts";
@@ -8,9 +8,10 @@ import { useModals } from "@/hooks/useModals.tsx";
 interface TasksSectionProps {
 	disciplineId?: Discipline["id"];
 	options?: UseTasksListOptions;
+	sectionProps?: Section2Props;
 }
 
-export const TasksSection = ({ options }: TasksSectionProps) => {
+export const TasksSection = ({ options, sectionProps }: TasksSectionProps) => {
 	const tasksCreateModal = useModals("tasks", "create");
 
 	const { data } = useTasksList(options);
@@ -29,6 +30,7 @@ export const TasksSection = ({ options }: TasksSectionProps) => {
 					</IconButton>
 				</>
 			}
+			{...sectionProps}
 		>
 			{data?.map((task) => {
 				return <TaskItem key={task.id} task={task} />;
