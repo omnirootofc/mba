@@ -39,7 +39,7 @@ export const LocationItem = ({ location, ...rest }: CityProps) => {
 				</Typo>
 				<IconButton
 					palette="neutral-high"
-					color={isAddedLocation ? "primary" : "text"}
+					color={selectedLocation ? "black" : isAddedLocation ? "primary" : "text"}
 					onClick={(e) => {
 						e.stopPropagation();
 						onAddLocationClick();

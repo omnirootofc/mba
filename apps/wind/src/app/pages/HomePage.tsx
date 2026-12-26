@@ -1,6 +1,7 @@
-import { Flex, IconButton } from "@kane-ui/react";
+import { Button, Flex, IconButton, Typo } from "@kane-ui/react";
 import { IconRefresh } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { Fragment } from "react";
 import { LocationItem } from "@/components/LocationItem.tsx";
 import { WeatherCurrent } from "@/components/WeatherCurrent.tsx";
@@ -22,7 +23,12 @@ export type WindWeather = OMWeatherResponseSelected<{
 
 export const HomePage = () => {
 	const { selectedLocation } = useLocations();
-	const { data: weather, refetch } = useQuery({
+	const {
+		data: weather,
+		isFetched,
+		isFetching,
+		refetch,
+	} = useQuery({
 		queryKey: ["get", "weather", selectedLocation?.id],
 		queryFn: async () => {
 			const data = await openmeteo.getWeather({
@@ -66,6 +72,15 @@ export const HomePage = () => {
 					</Flex>
 				</Flex>
 			)}
+
+			{!selectedLocation && (
+				<Button palette="primary" asChild>
+					<Link to="/locations">Add location</Link>
+				</Button>
+			)}
+
+			{isFetching && <Typo>Loading...</Typo>}
+
 			{weather?.current && <WeatherCurrent weather={weather} />}
 			{weather?.daily && <WeatherDaily weather={weather} />}
 		</Fragment>
