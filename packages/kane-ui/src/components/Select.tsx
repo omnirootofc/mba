@@ -1,5 +1,6 @@
 import { Flex } from "@chakra-ui/react";
 import { useEffect, useRef, useState } from "react";
+import { Typo } from "./Typo.tsx";
 
 interface Value {
 	value: string;
@@ -11,10 +12,17 @@ interface SelectProps {
 	onChange: (newValue: Value) => void;
 	items: Value[];
 
+	placeholder?: string;
 	position?: "top" | "bottom";
 }
 
-export const Select = ({ value, onChange, items, position = "bottom" }: SelectProps) => {
+export const Select = ({
+	value,
+	onChange,
+	items,
+	position = "bottom",
+	placeholder = "Select",
+}: SelectProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 	const ref = useRef<HTMLDivElement | null>(null);
 
@@ -30,7 +38,7 @@ export const Select = ({ value, onChange, items, position = "bottom" }: SelectPr
 	}, [isOpen, ref]);
 
 	return (
-		<Flex w={"180px"} pos={"relative"} ref={ref}>
+		<Flex w={"180px"} minH={"30px"} pos={"relative"} ref={ref}>
 			<Flex
 				w={"100%"}
 				bg={"neutral"}
@@ -38,7 +46,7 @@ export const Select = ({ value, onChange, items, position = "bottom" }: SelectPr
 				borderRadius={"12px"}
 				onClick={() => setIsOpen((prev) => !prev)}
 			>
-				{value.label}
+				<Typo color={value.label ? "text" : "subtext"}>{value.label || placeholder}</Typo>
 			</Flex>
 			<Flex
 				w={"100%"}

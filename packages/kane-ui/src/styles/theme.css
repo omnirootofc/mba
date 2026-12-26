@@ -31,6 +31,12 @@
 	--uikit-colors-neutral-text: #101818;
 }
 
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
 html,
 body {
 	color: var(--uikit-colors-text);

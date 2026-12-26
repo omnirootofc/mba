@@ -1,4 +1,4 @@
-import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
+import { createSystem, defaultBaseConfig, defineConfig } from "@chakra-ui/react";
 
 // import { animationStyles } from "./animation-styles.ts";
 // import { breakpoints } from "./breakpoints.ts";
@@ -59,5 +59,5 @@ const themeConfig = defineConfig({
 	},
 });
 
-export const kane_ui_system = createSystem(defaultConfig, themeConfig);
+export const kane_ui_system = createSystem(defaultBaseConfig, themeConfig);
 export default kane_ui_system;
